@@ -310,8 +310,13 @@ body::before {
 @keyframes cursor-blink { 50% { opacity: 0; } }
 .boot-line { opacity: 0; animation: boot-in 0.35s ease forwards; }
 @keyframes boot-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-.ls-row { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: baseline; padding: 0.55rem 0.75rem; border: 1px solid transparent; transition: border-color .2s, background .2s; }
-.ls-row:hover { border-color: rgba(34,211,238,0.45); background: rgba(34,211,238,0.05); }
+.ls-row { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 0.75rem; align-items: center; min-height: 44px; padding: 0.6rem 0.75rem; border: 1px solid transparent; border-bottom-color: rgba(38,38,38,0.7); transition: border-color .2s, background .2s; }
+.ls-row:last-child { border-bottom-color: transparent; }
+.ls-row:hover, .ls-row:focus-visible { border-color: rgba(34,211,238,0.45); background: rgba(34,211,238,0.05); outline: none; }
+.ls-row:active { background: rgba(34,211,238,0.12); }
+@media (min-width: 640px) {
+  .ls-row { grid-template-columns: auto 1fr auto; align-items: baseline; border-bottom-color: transparent; }
+}
 .section-head { font-family: "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.82rem; }
 .section-head .num { color: var(--cyan); }
 .section-head .slashes { color: var(--accent); }
@@ -329,4 +334,11 @@ article pre::before, .wiki-content pre::before {
 @media (prefers-reduced-motion: reduce) {
   .boot-line, .cursor, .glitch { animation: none !important; opacity: 1 !important; }
   .card-media img { transition: none; }
+}
+
+html, body { overflow-x: clip; }
+@media (max-width: 639px) {
+  .section-head { letter-spacing: 0.16em; }
+  article h1 { font-size: 1.55rem; }
+  article h2 { font-size: 1.3rem; }
 }
