@@ -1,5 +1,5 @@
 ---
-title: "Overview"
+title: "Resumen"
 description: "Contexto, alcance y objetivos."
 tags: ["overview"]
 order: 2

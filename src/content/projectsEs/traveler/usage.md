@@ -1,5 +1,5 @@
 ---
-title: "Usage"
+title: "Uso"
 description: "Flujo operativo paso a paso."
 tags: ["usage"]
 order: 7

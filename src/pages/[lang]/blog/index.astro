@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import ContentCard from "../../../components/ContentCard.astro";
 import BlogLayout from "../../../layouts/BlogLayout.astro";
+import { formatDate } from "../../../utils/date";
 
 export async function getStaticPaths() {
   return ["es", "en"].map((lang) => ({ params: { lang } }));
@@ -10,13 +11,13 @@ export async function getStaticPaths() {
 const locale = Astro.params.lang ?? "es";
 const isEs = locale === "es";
 const blogCollection = isEs ? "blogEs" : "blogEn";
-const dateLocale = isEs ? "es-ES" : "en-US";
 const posts = (await getCollection(blogCollection)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 ---
 
 <BlogLayout
+  locale={locale}
   title="~/blog"
   description={
     isEs ? "Entradas recientes y reportes operativos." : "Recent blog entries and ops reports."
@@ -31,7 +32,7 @@ const posts = (await getCollection(blogCollection)).sort(
         tags={post.data.tags}
         image={post.data.image}
         variant="blog"
-        meta={post.data.date.toLocaleDateString(dateLocale)}
+        meta={formatDate(post.data.date, locale)}
         locale={locale}
       />
     ))}

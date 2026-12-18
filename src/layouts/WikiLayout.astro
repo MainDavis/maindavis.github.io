@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import WikiNavNode from "../components/WikiNavNode.astro";
+import { formatDate } from "../utils/date";
 
 const {
   title,
@@ -24,13 +25,13 @@ const groupDefinitions = [
   },
   {
     key: "features",
-    label: isEs ? "Capacidades" : "Features",
+    label: isEs ? "Características" : "Features",
     tags: ["features"],
     order: 2,
   },
   {
     key: "installation",
-    label: isEs ? "Instalacion" : "Installation",
+    label: isEs ? "Instalación" : "Installation",
     tags: ["installation", "setup"],
     order: 3,
   },
@@ -60,7 +61,7 @@ const groupDefinitions = [
   },
   {
     key: "troubleshooting",
-    label: isEs ? "Solucion de problemas" : "Troubleshooting",
+    label: isEs ? "Solución de problemas" : "Troubleshooting",
     tags: ["troubleshooting"],
     order: 8,
   },
@@ -165,20 +166,13 @@ const hasMeta =
   meta?.lastUpdated ||
   meta?.owner ||
   (meta?.tags && meta.tags.length > 0);
-const formatDate = (value) => {
-  if (!value) return null;
-  const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat(isEs ? "es-ES" : "en-US", {
-    dateStyle: "medium",
-  }).format(date);
-};
+const fmtDate = (value) => (value ? formatDate(value, locale) : null);
 ---
 
 <BaseLayout title={title}>
   <section class="mx-auto w-full max-w-6xl">
-    <div class="panel border-glow rounded-md px-5 py-4">
-      <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.3em] text-terminal-muted/80">
+    <div class="panel rounded-md px-5 py-4">
+      <div class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-terminal-muted">
         {(breadcrumbs?.length ? breadcrumbs : []).map((crumb, index) => (
           <span class="flex items-center gap-2" key={`${crumb.href}-${crumb.label}`}>
             <a class="hover:text-terminal-green" href={crumb.href}>
@@ -188,27 +182,27 @@ const formatDate = (value) => {
           </span>
         ))}
       </div>
-      <h1 class="mt-2 text-xl text-terminal-green text-glow">{title}</h1>
+      <h1 class="mt-2 text-2xl font-bold leading-tight text-terminal-light">{title}</h1>
       {hasMeta && (
-        <div class="mt-3 flex flex-wrap items-center gap-3 text-xs text-terminal-muted/80">
+        <div class="mt-3 flex flex-wrap items-center gap-3 font-mono text-xs text-terminal-muted">
           {(meta.statusLabel || meta.status) && (
             <span class="rounded-full border border-terminal-green/40 bg-black/40 px-3 py-1 uppercase tracking-[0.2em] text-terminal-green">
-              {meta.statusLabel ?? meta.status}
+              {meta.statusLabel ?? (meta.status === "active" ? (isEs ? "activo" : "active") : meta.status)}
             </span>
           )}
           {meta.version && (
             <span class="rounded-full border border-terminal-border/70 bg-black/40 px-3 py-1">
-              {isEs ? "Version" : "Version"} {meta.version}
+              {isEs ? "Versión" : "Version"} {meta.version}
             </span>
           )}
           {meta.owner && (
             <span class="rounded-full border border-terminal-border/70 bg-black/40 px-3 py-1">
-              {isEs ? "Owner" : "Owner"}: {meta.owner}
+              {isEs ? "Autor" : "Owner"}: {meta.owner}
             </span>
           )}
-          {formatDate(meta.lastUpdated) && (
+          {fmtDate(meta.lastUpdated) && (
             <span class="rounded-full border border-terminal-border/70 bg-black/40 px-3 py-1">
-              {isEs ? "Actualizado" : "Updated"}: {formatDate(meta.lastUpdated)}
+              {isEs ? "Actualizado" : "Updated"}: {fmtDate(meta.lastUpdated)}
             </span>
           )}
           {meta.tags?.length > 0 && (
@@ -219,18 +213,21 @@ const formatDate = (value) => {
         </div>
       )}
     </div>
-    <div class="mt-6 grid gap-6 md:grid-cols-[220px,1fr,220px]">
-      <aside class="panel border-glow h-fit rounded-md px-4 py-4 text-xs text-terminal-muted/80 md:sticky md:top-6">
-        <div class="mb-3 uppercase tracking-[0.3em]">
-          {isEs ? "Indice" : "Sidebar Index"}
-        </div>
-        <nav class="space-y-4 text-sm text-terminal-light/90">
-          {groups.map((group) => (
-            <WikiNavNode group={group} currentPath={currentPath} />
-          ))}
-        </nav>
+    <div class="mt-6 grid gap-6 md:grid-cols-[220px,minmax(0,1fr),220px]">
+      <aside class="panel h-fit rounded-md px-4 py-3 text-xs text-terminal-muted md:sticky md:top-6 md:py-4">
+        <details class="wiki-index">
+          <summary class="flex items-center justify-between font-mono uppercase tracking-[0.25em] text-terminal-green">
+            <span>{isEs ? "Índice" : "Index"}</span>
+            <span aria-hidden="true">▾</span>
+          </summary>
+          <nav class="wiki-index-body mt-3 space-y-4 text-sm text-terminal-light/90">
+            {groups.map((group) => (
+              <WikiNavNode group={group} currentPath={currentPath} />
+            ))}
+          </nav>
+        </details>
       </aside>
-      <div class="panel border-glow rounded-md px-5 py-5 text-sm leading-relaxed text-terminal-light/90">
+      <div class="panel min-w-0 rounded-md px-5 py-5 md:px-7">
         <article class="wiki-content space-y-4">
           <slot />
         </article>
@@ -241,7 +238,7 @@ const formatDate = (value) => {
                 class="rounded-md border border-terminal-border/70 bg-black/40 px-4 py-3 transition hover:border-terminal-green hover:text-terminal-green"
                 href={prevNext.prev.href}
               >
-                <div class="text-xs uppercase tracking-[0.3em] text-terminal-muted/80">
+                <div class="font-mono text-xs uppercase tracking-[0.25em] text-terminal-muted">
                   {isEs ? "Anterior" : "Previous"}
                 </div>
                 <div class="mt-1">{prevNext.prev.label}</div>
@@ -254,7 +251,7 @@ const formatDate = (value) => {
                 class="rounded-md border border-terminal-border/70 bg-black/40 px-4 py-3 text-right transition hover:border-terminal-green hover:text-terminal-green"
                 href={prevNext.next.href}
               >
-                <div class="text-xs uppercase tracking-[0.3em] text-terminal-muted/80">
+                <div class="font-mono text-xs uppercase tracking-[0.25em] text-terminal-muted">
                   {isEs ? "Siguiente" : "Next"}
                 </div>
                 <div class="mt-1">{prevNext.next.label}</div>
@@ -263,8 +260,8 @@ const formatDate = (value) => {
           </div>
         )}
       </div>
-      <aside class="panel border-glow h-fit rounded-md px-4 py-4 text-xs text-terminal-muted/80 md:sticky md:top-6">
-        <div class="mb-3 uppercase tracking-[0.3em]">
+      <aside class="panel hidden h-fit rounded-md px-4 py-4 text-xs text-terminal-muted md:sticky md:top-6 md:block">
+        <div class="mb-3 font-mono uppercase tracking-[0.25em]">
           {isEs ? "Contenido" : "On this page"}
         </div>
         {tocItems?.length ? (

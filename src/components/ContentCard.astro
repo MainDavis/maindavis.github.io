@@ -26,17 +26,11 @@ const cardBorder =
   variant === "blog"
     ? "border-terminal-cyan/40 hover:border-terminal-cyan/70"
     : "border-terminal-green/40 hover:border-terminal-green/70";
-const titleClass = isRedTone
-  ? "text-terminal-green"
-  : variant === "blog"
-    ? "text-terminal-cyan"
-    : "text-terminal-green";
-const metaClass = isRedTone ? "text-terminal-green/70" : "text-terminal-muted/70";
-const descriptionClass = isRedTone ? "text-terminal-green/80" : "text-terminal-light/80";
-const tagClass = isRedTone
-  ? "text-terminal-green/80 border-terminal-green/40"
-  : "text-terminal-light/80 border-terminal-border";
-const emptyTagsClass = isRedTone ? "text-terminal-green/60" : "text-terminal-muted/60";
+const titleClass = "text-terminal-light group-hover:text-white";
+const metaClass = "font-mono text-terminal-muted";
+const descriptionClass = "text-terminal-light/75 leading-relaxed";
+const tagClass = "font-mono text-terminal-muted border-terminal-border";
+const emptyTagsClass = "font-mono text-terminal-muted/60";
 const emptyTagsLabel = locale === "es" ? "sin tags" : "no tags";
 
 const fallbackImage =
@@ -47,7 +41,7 @@ const isStringImage = typeof resolvedImage === "string";
 
 <a
   href={href}
-  class={`panel overflow-hidden rounded-md transition ${cardBorder}`}
+  class={`panel group overflow-hidden rounded-md transition ${cardBorder}`}
 >
   <div class="card-media">
     {isStringImage ? (
@@ -72,14 +66,14 @@ const isStringImage = typeof resolvedImage === "string";
   <div class={compact ? "px-4 py-3" : "px-5 py-4"}>
     <div class="flex items-center justify-between text-xs">
       <span
-        class={`inline-flex items-center rounded-full border px-2 py-0.5 uppercase tracking-[0.2em] ${badgeClass}`}
+        class={`inline-flex items-center rounded-full border px-2 py-0.5 font-mono uppercase tracking-[0.2em] ${badgeClass}`}
       >
         {badgeLabel}
       </span>
       {meta && <span class={metaClass}>{meta}</span>}
     </div>
     <h2
-      class={`mt-2 text-lg text-glow ${titleClass}`}
+      class={`mt-2 text-lg font-semibold leading-snug ${titleClass}`}
     >
       {title}
     </h2>

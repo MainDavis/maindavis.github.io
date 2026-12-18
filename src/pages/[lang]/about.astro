@@ -18,8 +18,8 @@ const content = isEs
       skills: [
         "Adversary emulation y operaciones Red Team",
         "Active Directory: rutas de ataque y persistencia",
-        "Evasion y validacion de controles EDR",
-        "Tooling y automatizacion ofensiva",
+        "Evasión y validación de controles EDR",
+        "Tooling y automatización ofensiva",
         "Pentesting web y mobile (OWASP / NIST)",
       ],
       achievements: [
@@ -29,9 +29,9 @@ const content = isEs
       ],
       profileTitle: "Perfil",
       profileBody:
-        "Consultor de ciberseguridad ofensiva especializado en operaciones Red Team sobre infraestructuras criticas. Diseno tooling custom para automatizar post-exploitation, evaluar controles y simular TTPs reales con foco en impacto y stealth.",
+        "Consultor de ciberseguridad ofensiva especializado en operaciones Red Team sobre infraestructuras críticas. Diseño tooling custom para automatizar post-exploitation, evaluar controles y simular TTPs reales con foco en impacto y stealth.",
       headings: {
-        system: "Informacion del sistema",
+        system: "Información del sistema",
         achievements: "Logros",
         liveOps: "Ops en vivo",
         skills: "Habilidades",
@@ -39,9 +39,9 @@ const content = isEs
         connect: "Contacto",
         badges: "Insignias",
       },
-      skillsNote: "Aprendiendo siempre, adaptandome siempre. OPSEC primero.",
+      skillsNote: "Aprendiendo siempre, adaptándome siempre. OPSEC primero.",
       liveOpsMain: "Esperando input del operador. Ventana de beacon estable.",
-      liveOpsSub: "Usa canal seguro para coordinacion. Ops ruidosas aisladas.",
+      liveOpsSub: "Usa canal seguro para coordinación. Ops ruidosas aisladas.",
       connect: [
         {
           label: "Email",
@@ -49,7 +49,7 @@ const content = isEs
           href: "mailto:maindavis.sec@gmail.com",
         },
         {
-          label: "Telefono",
+          label: "Teléfono",
           value: "+34 655 150 772",
           href: "tel:+34655150772",
         },
@@ -64,7 +64,7 @@ const content = isEs
           href: "https://www.linkedin.com/in/maindavis",
         },
       ],
-      badges: ["Red Teamer", "Simulacion APT", "Tooling Dev", "Ponente"],
+      badges: ["Red Teamer", "Simulación APT", "Tooling Dev", "Ponente"],
       verifyLabel: "Verificar credencial",
     }
   : {
@@ -145,18 +145,34 @@ const certifications = [
 ];
 ---
 
-<BaseLayout title="~/about | Red Team Profile">
+<BaseLayout title={isEs ? "~/perfil | Perfil Red Team" : "~/about | Red Team Profile"}>
   <section class="mx-auto w-full max-w-5xl space-y-6">
+    <div class="panel rounded-md px-5 py-5">
+      <p class="font-mono text-xs uppercase tracking-[0.25em] text-terminal-green">
+        {isEs ? "~/perfil" : "~/about"} :: dossier
+      </p>
+      <h1 class="mt-2 text-3xl font-bold leading-tight text-terminal-light md:text-4xl">
+        David Villaverde Ávila
+      </h1>
+      <p class="mt-1 text-lg text-terminal-muted">
+        {isEs ? "Consultor Red Team · Operaciones ofensivas y tooling" : "Red Team Consultant · Offensive operations & tooling"}
+      </p>
+      <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px]">
+        <a class="text-terminal-green hover:underline" href="mailto:maindavis.sec@gmail.com">maindavis.sec@gmail.com</a>
+        <a class="text-terminal-muted hover:text-terminal-green" href="https://github.com/MainDavis" target="_blank" rel="noreferrer">github.com/MainDavis</a>
+        <a class="text-terminal-muted hover:text-terminal-green" href="https://www.linkedin.com/in/maindavis" target="_blank" rel="noreferrer">linkedin.com/in/maindavis</a>
+      </p>
+    </div>
     <div class="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
       <div class="space-y-6">
-        <div class="panel border-glow rounded-md overflow-hidden">
+        <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
-            <span class="text-xs uppercase tracking-[0.25em] text-terminal-green text-glow-strong">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
               /home/maindavis/system
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
-            <h2 class="text-sm uppercase tracking-[0.3em] text-terminal-green/80">
+            <h2 class="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-terminal-light">
               {content.headings.system}
             </h2>
             <div class="mt-3 space-y-2 text-sm">
@@ -165,49 +181,49 @@ const certifications = [
               ))}
             </div>
           </div>
-          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 text-xs text-terminal-green text-glow-strong">
+          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
             [MainDavis@system] ~$ whoami
           </div>
         </div>
 
-        <div class="panel border-glow rounded-md overflow-hidden">
+        <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
-            <span class="text-xs uppercase tracking-[0.25em] text-terminal-green text-glow-strong">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
               /home/maindavis/profile
             </span>
           </div>
           <div class="px-5 py-5 text-terminal-light/90">
-            <div class="grid gap-5 md:grid-cols-[200px_1fr] md:items-center">
-              <div class="border-glow rounded-md bg-black/40 p-2">
+            <div class="grid gap-5 sm:grid-cols-[160px_1fr] sm:items-start">
+              <div class="mx-auto w-40 rounded-md border border-terminal-border bg-black/40 p-1.5 sm:mx-0">
                 <img
                   src="/images/profile.jpg"
                   alt="Retrato de MainDavis"
-                  class="h-52 w-full rounded-md object-cover grayscale-[0.2]"
+                  class="aspect-square w-full rounded-md object-cover object-top grayscale-[0.35]"
                   loading="lazy"
                 />
               </div>
 
               <div>
-                <h2 class="text-sm uppercase tracking-[0.3em] text-terminal-green/80">
+                <h2 class="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-terminal-light">
                   {content.profileTitle}
                 </h2>
                 <p class="mt-3 text-sm">{content.profileBody}</p>
               </div>
             </div>
           </div>
-          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 text-xs text-terminal-green text-glow-strong">
+          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
             [MainDavis@system] ~$ cat dossier.md
           </div>
         </div>
 
-        <div class="panel border-glow rounded-md overflow-hidden">
+        <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
-            <span class="text-xs uppercase tracking-[0.25em] text-terminal-green text-glow-strong">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
               /home/maindavis/achievements
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
-            <h2 class="text-sm uppercase tracking-[0.3em] text-terminal-green/80">
+            <h2 class="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-terminal-light">
               {content.headings.achievements}
             </h2>
             <ul class="mt-3 space-y-2 text-sm">
@@ -219,19 +235,19 @@ const certifications = [
               ))}
             </ul>
           </div>
-          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 text-xs text-terminal-green text-glow-strong">
+          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
             [MainDavis@system] ~$ ls --opsec --sort=impact
           </div>
         </div>
 
-        <div class="panel border-glow rounded-md overflow-hidden">
+        <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
-            <span class="text-xs uppercase tracking-[0.25em] text-terminal-green text-glow-strong">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
               /home/maindavis/terminal
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
-            <h2 class="text-sm uppercase tracking-[0.3em] text-terminal-green/80">
+            <h2 class="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-terminal-light">
               {content.headings.liveOps}
             </h2>
             <p class="mt-3 text-sm">{content.liveOpsMain}</p>
@@ -239,21 +255,21 @@ const certifications = [
               {content.liveOpsSub}
             </p>
           </div>
-          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 text-xs text-terminal-green text-glow-strong">
+          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
             [MainDavis@system] ~$ tail -f opsec.log
           </div>
         </div>
       </div>
 
       <div class="space-y-6">
-        <div class="panel border-glow rounded-md overflow-hidden">
+        <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
-            <span class="text-xs uppercase tracking-[0.25em] text-terminal-green text-glow-strong">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
               /home/maindavis/skills
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
-            <h2 class="text-sm uppercase tracking-[0.3em] text-terminal-green/80">
+            <h2 class="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-terminal-light">
               {content.headings.skills}
             </h2>
             <ul class="mt-3 space-y-2 text-sm">
@@ -264,21 +280,21 @@ const certifications = [
                 </li>
               ))}
             </ul>
-            <p class="mt-3 text-xs text-terminal-green/70">{content.skillsNote}</p>
+            <p class="mt-3 text-xs text-terminal-muted">{content.skillsNote}</p>
           </div>
-          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 text-xs text-terminal-green text-glow-strong">
+          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
             [MainDavis@system] ~$ cat skills.list
           </div>
         </div>
 
-        <div class="panel border-glow rounded-md overflow-hidden">
+        <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
-            <span class="text-xs uppercase tracking-[0.25em] text-terminal-green text-glow-strong">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
               /home/maindavis/certs
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
-            <h2 class="text-sm uppercase tracking-[0.3em] text-terminal-green/80">
+            <h2 class="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-terminal-light">
               {content.headings.certs}
             </h2>
             <ul class="mt-3 space-y-3 text-sm">
@@ -287,7 +303,7 @@ const certifications = [
                   <p class="text-terminal-light">{certification.name}</p>
                   <p class="text-terminal-light/70">{certification.issuer}</p>
                   <a
-                    class="mt-2 inline-flex text-xs uppercase tracking-[0.25em] text-terminal-green hover:text-terminal-green/70"
+                    class="mt-2 inline-flex font-mono text-xs uppercase tracking-[0.2em] text-terminal-green hover:underline"
                     href={certification.verifyUrl}
                     target="_blank"
                     rel="noreferrer"
@@ -298,19 +314,19 @@ const certifications = [
               ))}
             </ul>
           </div>
-          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 text-xs text-terminal-green text-glow-strong">
+          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
             [MainDavis@system] ~$ cat certs.index
           </div>
         </div>
 
-        <div class="panel border-glow rounded-md overflow-hidden">
+        <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
-            <span class="text-xs uppercase tracking-[0.25em] text-terminal-green text-glow-strong">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
               /home/maindavis/connect
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
-            <h2 class="text-sm uppercase tracking-[0.3em] text-terminal-green/80">
+            <h2 class="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-terminal-light">
               {content.headings.connect}
             </h2>
             <ul class="mt-3 space-y-3 text-sm">
@@ -319,7 +335,7 @@ const certifications = [
                   <span class="text-terminal-light">{item.label}</span>
                   {item.href ? (
                     <a
-                      class="text-terminal-green hover:text-terminal-green/70"
+                      class="break-all text-terminal-light/90 underline decoration-terminal-green/50 underline-offset-4 hover:text-terminal-green"
                       href={item.href}
                       target="_blank"
                       rel="noreferrer"
@@ -333,32 +349,32 @@ const certifications = [
               ))}
             </ul>
           </div>
-          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 text-xs text-terminal-green text-glow-strong">
+          <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
             [MainDavis@system] ~$ netstat --quiet
           </div>
         </div>
       </div>
     </div>
 
-    <div class="panel border-glow rounded-md overflow-hidden">
+    <div class="panel rounded-md overflow-hidden">
       <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
-        <span class="text-xs uppercase tracking-[0.25em] text-terminal-green text-glow-strong">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
           /home/maindavis/badges
         </span>
       </div>
       <div class="px-5 py-4 text-terminal-light/90">
-        <h2 class="text-sm uppercase tracking-[0.3em] text-terminal-green/80">
+        <h2 class="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-terminal-light">
           {content.headings.badges}
         </h2>
         <div class="mt-3 flex flex-wrap gap-2">
           {content.badges.map((badge) => (
-            <span class="rounded-full border border-terminal-cyan/40 bg-black/50 px-3 py-1 text-xs text-terminal-green">
+            <span class="rounded-full border border-terminal-border bg-black/50 px-3 py-1 font-mono text-xs text-terminal-light/85">
               {badge}
             </span>
           ))}
         </div>
       </div>
-      <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 text-xs text-terminal-green text-glow-strong">
+      <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
         [MainDavis@system] ~$ echo $badges
       </div>
     </div>

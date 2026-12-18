@@ -11,10 +11,10 @@ const CATEGORY_ID = "PENDIENTE_CATEGORY_ID";
 const configured = !REPO_ID.startsWith("PENDIENTE");
 ---
 
-<section class="panel border-glow mt-10 rounded-md px-5 py-4">
-  <h2 class="text-sm text-terminal-green text-glow">&gt;_ comments</h2>
-  {
-    configured ? (
+{
+  configured && (
+    <section class="panel mt-10 rounded-md px-5 py-4">
+      <h2 class="font-mono text-sm text-terminal-green">&gt;_ comments</h2>
       <script
         src="https://giscus.app/client.js"
         data-repo={REPO}
@@ -31,10 +31,6 @@ const configured = !REPO_ID.startsWith("PENDIENTE");
         crossorigin="anonymous"
         async
       />
-    ) : (
-      <p class="mt-2 text-sm text-terminal-cyan/70">
-        Comentarios próximamente (Giscus pendiente de configurar).
-      </p>
-    )
-  }
-</section>
+    </section>
+  )
+}

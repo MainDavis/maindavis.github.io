@@ -23,9 +23,12 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await post.render();
 const heroImage = post.data.image ?? "/images/fallback-blog.svg";
+const locale = Astro.params.lang ?? "es";
+const words = (post.body ?? "").split(/\s+/).filter(Boolean).length;
+const readingTime = Math.max(1, Math.round(words / 200));
 ---
 
-<BlogLayout title={post.data.title} description={post.data.description} image={heroImage}>
+<BlogLayout title={post.data.title} description={post.data.description} image={heroImage} date={post.data.date} tags={post.data.tags} readingTime={readingTime} locale={locale}>
   <div class="post-hero border border-terminal-border/70 rounded-md">
     <img
       src={heroImage}
@@ -35,7 +38,7 @@ const heroImage = post.data.image ?? "/images/fallback-blog.svg";
       fetchpriority="high"
     />
   </div>
-  <article class="panel border-glow mt-6 rounded-md px-5 py-5 text-sm leading-relaxed text-terminal-light/90">
+  <article class="panel mt-6 rounded-md px-5 py-5 md:px-8">
     <Content />
   </article>
 </BlogLayout>

@@ -101,13 +101,13 @@ export default function SearchModal({ locale = "es" }: { locale?: Locale }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={copy[safeLocale].placeholder}
-              className="mt-3 w-full border border-terminal-border bg-terminal-black px-3 py-2 text-sm text-terminal-green outline-none focus:border-terminal-green"
+              className="mt-3 w-full border border-terminal-border bg-terminal-black px-3 py-2 font-mono text-sm text-terminal-light outline-none focus:border-terminal-green"
             />
             <div className="mt-3 space-y-2 text-sm">
               {results.map((item) => (
                 <button
                   key={item.href}
-                  className="flex w-full items-center justify-between border border-terminal-border px-3 py-2 text-left text-terminal-green/80 transition hover:border-terminal-green/70"
+                  className="flex w-full items-center justify-between border border-terminal-border px-3 py-2 text-left text-terminal-light/85 transition hover:border-terminal-green/70"
                   onClick={() => (window.location.href = item.href)}
                 >
                   <span>{item.label}</span>
@@ -115,7 +115,7 @@ export default function SearchModal({ locale = "es" }: { locale?: Locale }) {
                 </button>
               ))}
               {!results.length && (
-                <div className="border border-terminal-border px-3 py-2 text-terminal-green/60">
+                <div className="border border-terminal-border px-3 py-2 text-terminal-muted">
                   {copy[safeLocale].noMatches}
                 </div>
               )}

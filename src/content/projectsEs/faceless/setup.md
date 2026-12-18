@@ -1,5 +1,5 @@
 ---
-title: "Installation"
+title: "Instalación"
 description: "Prerequisitos, dependencias y build."
 tags: ["installation", "nim", "windows"]
 order: 5

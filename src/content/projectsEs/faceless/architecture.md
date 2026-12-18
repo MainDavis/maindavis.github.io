@@ -1,5 +1,5 @@
 ---
-title: "Architecture"
+title: "Arquitectura"
 description: "Modulos y flujo principal."
 tags: ["architecture"]
 order: 7

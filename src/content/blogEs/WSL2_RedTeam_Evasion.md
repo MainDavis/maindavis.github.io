@@ -3,7 +3,7 @@ title: "Red Team con WSL2: Punto Ciego en la Monitorización de Red"
 date: 2026-02-11
 description: "Cómo un Red Teamer puede abusar de los canales de comunicación de Hyper-V (AF_VSOCK) para comunicaciones ocultas y movimiento lateral Cross-OS."
 image: /images/blog/wsl2_evasion.png
-tags: ["red-team", "wsl2", "evasion", "hyper-v", "offensive-security"]
+tags: ["red-team", "wsl2", "evasión", "hyper-v", "offensive-security"]
 featured: true
 ---
 

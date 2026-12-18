@@ -37,7 +37,7 @@ export default function MatrixRain() {
       if (!isRunning) return;
       ctx.fillStyle = "rgba(0, 0, 0, 0.06)";
       ctx.fillRect(0, 0, width, height);
-      ctx.fillStyle = "rgba(255, 64, 64, 0.6)";
+      ctx.fillStyle = "rgba(255, 77, 77, 0.35)";
 
       columns.forEach((y, i) => {
         const char = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];

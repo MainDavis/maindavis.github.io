@@ -1,5 +1,5 @@
 ---
-title: "Troubleshooting"
+title: "Solución de problemas"
 description: "Problemas comunes y verificacion basica."
 tags: ["troubleshooting"]
 order: 8

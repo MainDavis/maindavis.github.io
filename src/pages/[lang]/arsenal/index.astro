@@ -18,6 +18,7 @@ const projects = entries
 ---
 
 <BlogLayout
+  locale={locale}
   title="~/arsenal"
   description={
     isEs ? "Herramientas ofensivas y utilidades operativas." : "Offensive tools and operational utilities."
@@ -32,7 +33,7 @@ const projects = entries
         tags={entry.data.tags}
         image={entry.data.image}
         variant="project"
-        meta={entry.data.status ?? (isEs ? "en desarrollo" : "in development")}
+        meta={entry.data.statusLabel ?? (entry.data.status === "active" ? (isEs ? "activo" : "active") : entry.data.status) ?? (isEs ? "en desarrollo" : "in development")}
         locale={locale}
       />
     ))}

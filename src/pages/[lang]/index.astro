@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import ContentCard from "../../components/ContentCard.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Terminal from "../../components/Terminal.astro";
+import { formatDate } from "../../utils/date";
 
 export async function getStaticPaths() {
   return ["es", "en"].map((lang) => ({ params: { lang } }));
@@ -12,22 +12,22 @@ const locale = Astro.params.lang ?? "es";
 const isEs = locale === "es";
 const blogCollection = isEs ? "blogEs" : "blogEn";
 const projectCollection = isEs ? "projectsEs" : "projectsEn";
-const dateLocale = isEs ? "es-ES" : "en-US";
 
-const posts = (await getCollection(blogCollection))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+const allPosts = (await getCollection(blogCollection)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const posts = allPosts.filter((post) => !post.data.featured).slice(0, 3);
 
 const allProjects = await getCollection(projectCollection);
 const rootProjects = allProjects.filter(
   (entry) => !entry.slug.includes("/") || entry.slug.endsWith("/index")
 );
-const projects = rootProjects.slice(0, 3).map((entry) => ({
+const projects = rootProjects.filter((entry) => !entry.data.featured).slice(0, 3).map((entry) => ({
   entry,
   slug: entry.slug.replace(/\/index$/, ""),
 }));
 
-const featuredPosts = (await getCollection(blogCollection)).filter(
+const featuredPosts = allPosts.filter(
   (post) => post.data.featured
 );
 const featuredProjects = rootProjects
@@ -43,26 +43,26 @@ const copy = {
   dossierLabel: isEs
     ? "DOSSIER_ACTOR_AMENAZA :: [MAINDAVIS]"
     : "THREAT_ACTOR_DOSSIER :: [MAINDAVIS]",
-  targetName: isEs ? "Nombre objetivo: David Villaverde Avila" : "Target Name: David Villaverde Avila",
+  targetName: isEs ? "Nombre objetivo: David Villaverde Ávila" : "Target Name: David Villaverde Ávila",
   intro: isEs
-    ? "Consultor Red Team enfocado en simulaciones de adversario y desarrollo de tooling ofensivo para validacion de controles y operaciones encubiertas."
+    ? "Consultor Red Team enfocado en simulaciones de adversario y desarrollo de tooling ofensivo para validación de controles y operaciones encubiertas."
     : "Red Team consultant focused on adversary simulations and offensive tooling development for control validation and covert operations.",
   focus: isEs
-    ? "Foco: operaciones red team, simulacion de adversarios, tooling"
+    ? "Foco: operaciones red team, simulación de adversarios, tooling"
     : "Focus: red team operations, adversary simulation, tooling",
   comms: "Comms: maindavis.sec@gmail.com",
   attributesLabel: isEs ? "Atributos de amenaza" : "Threat Attributes",
   attributes: [
-    isEs ? "Afiliacion: Red Team / Offensive Security" : "Affiliation: Red Team / Offensive Security",
+    isEs ? "Afiliación: Red Team / Offensive Security" : "Affiliation: Red Team / Offensive Security",
     isEs ? "Estado: Activo" : "Status: Active",
-    isEs ? "Nivel_riesgo: Critico" : "Risk_Level: Critical",
+    isEs ? "Nivel_riesgo: Crítico" : "Risk_Level: Critical",
   ],
   terminal: isEs
-    ? "Sesion autorizada. Contexto limitado al perimetro publico. Intel operativa disponible bajo demanda."
+    ? "Sesión autorizada. Contexto limitado al perímetro público. Intel operativa disponible bajo demanda."
     : "Authorized session. Context limited to the public perimeter. Operational intel available on demand.",
   topOps: isEs ? "Operaciones clave" : "Top Operations",
   noHighlights: isEs
-    ? "Sin destacados. Marca items con featured: true."
+    ? "Sin destacados todavía."
     : "No highlights. Mark items with featured: true.",
   blogFeed: "Blog",
   arsenal: "Arsenal",
@@ -71,26 +71,26 @@ const copy = {
 ---
 
 <BaseLayout title={copy.title}>
-  <section class="mx-auto w-full max-w-6xl space-y-8">
-    <div class="panel border-glow rounded-md px-6 py-6">
-      <div class="text-xs uppercase tracking-[0.3em] text-terminal-green/70">
+  <section class="mx-auto w-full max-w-6xl space-y-6">
+    <div class="panel rounded-md px-5 py-5 md:px-6">
+      <div class="font-mono text-xs uppercase tracking-[0.25em] text-terminal-green">
         {copy.dossierLabel}
       </div>
-      <div class="mt-4 grid gap-6 md:grid-cols-[1.6fr,1fr]">
+      <div class="mt-3 grid gap-5 md:grid-cols-[1.6fr,1fr]">
         <div>
           <h1
-            class="text-4xl uppercase tracking-[0.2em] text-terminal-green md:text-6xl lg:text-7xl glitch"
+            class="font-mono text-3xl font-bold uppercase tracking-[0.14em] text-terminal-light md:text-5xl glitch"
             data-text="MAINDAVIS"
           >
             MAINDAVIS
           </h1>
-          <p class="mt-2 text-sm uppercase tracking-[0.22em] text-terminal-green/60">
+          <p class="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-terminal-muted">
             {copy.targetName}
           </p>
-          <p class="mt-4 text-base text-terminal-green/90 md:text-lg">
+          <p class="mt-3 max-w-prose text-base leading-relaxed text-terminal-light/90 md:text-lg">
             {copy.intro}
           </p>
-          <div class="mt-4 grid gap-2 text-sm text-terminal-green/80">
+          <div class="mt-3 grid gap-1.5 font-mono text-[13px] text-terminal-muted">
             <span>{copy.focus}</span>
             <span class="flex items-center gap-2">
               <span class="text-terminal-green">&gt;_</span>
@@ -98,26 +98,26 @@ const copy = {
             </span>
           </div>
         </div>
-        <div class="border border-terminal-border/70 px-4 py-3 text-xs text-terminal-green/80">
-          <div class="text-xs uppercase tracking-[0.3em] text-terminal-green/70">
+        <div class="border border-terminal-border/70 px-4 py-3">
+          <div class="font-mono text-xs uppercase tracking-[0.25em] text-terminal-green">
             {copy.attributesLabel}
           </div>
-          <div class="mt-3 grid gap-2 text-sm">
+          <div class="mt-3 grid gap-2 font-mono text-[13px] text-terminal-light/85">
             {copy.attributes.map((item) => (
               <span>{item}</span>
             ))}
           </div>
         </div>
       </div>
+      <p class="mt-4 border-t border-terminal-border/70 pt-3 font-mono text-xs text-terminal-muted">
+        <span class="text-terminal-green">[MainDavis@system] ~$</span> ./access_workspace --user MainDavis
+        <span class="mt-1 block font-sans text-sm text-terminal-light/75">{copy.terminal}</span>
+      </p>
     </div>
-
-    <Terminal command="./access_workspace --user MainDavis">
-      <p>{copy.terminal}</p>
-    </Terminal>
 
     <div class="space-y-6">
       <div class="panel flex h-full flex-col rounded-md px-6 py-5">
-        <h2 class="text-sm uppercase tracking-[0.3em] text-terminal-green/70">
+        <h2 class="font-mono text-sm uppercase tracking-[0.25em] text-terminal-green">
           {copy.topOps}
         </h2>
         <div class="mt-5 grid flex-1 gap-4 md:grid-cols-3">
@@ -130,7 +130,7 @@ const copy = {
                 tags={item.post.data.tags}
                 image={item.post.data.image}
                 variant="blog"
-                meta={item.post.data.date.toLocaleDateString(dateLocale)}
+                meta={formatDate(item.post.data.date, locale)}
                 compact
                 tone="red"
                 locale={locale}
@@ -143,7 +143,7 @@ const copy = {
                 tags={item.entry.data.tags}
                 image={item.entry.data.image}
                 variant="project"
-                meta={item.entry.data.status ?? (isEs ? "activo" : "active")}
+                meta={item.entry.data.statusLabel ?? (item.entry.data.status === "active" ? (isEs ? "activo" : "active") : item.entry.data.status)}
                 compact
                 tone="red"
                 locale={locale}
@@ -159,14 +159,15 @@ const copy = {
       </div>
 
       <div class="grid gap-6 md:grid-cols-2">
+        {posts.length > 0 && (
         <div class="panel flex h-full flex-col rounded-md px-6 py-5">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm uppercase tracking-[0.3em] text-terminal-green/70">
+            <h2 class="font-mono text-sm uppercase tracking-[0.25em] text-terminal-green">
               {copy.blogFeed}
             </h2>
             <a
               href={`/${locale}/blog`}
-              class="text-xs text-terminal-green/60 hover:text-terminal-green"
+              class="font-mono text-xs text-terminal-muted hover:text-terminal-green"
             >
               {copy.viewAll}
             </a>
@@ -180,7 +181,7 @@ const copy = {
                 tags={post.data.tags}
                 image={post.data.image}
                 variant="blog"
-                meta={post.data.date.toLocaleDateString(dateLocale)}
+                meta={formatDate(post.data.date, locale)}
                 compact
                 tone="red"
                 locale={locale}
@@ -188,15 +189,17 @@ const copy = {
             ))}
           </div>
         </div>
+        )}
 
+        {projects.length > 0 && (
         <div class="panel flex h-full flex-col rounded-md px-6 py-5">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm uppercase tracking-[0.3em] text-terminal-green/70">
+            <h2 class="font-mono text-sm uppercase tracking-[0.25em] text-terminal-green">
               {copy.arsenal}
             </h2>
             <a
               href={`/${locale}/arsenal`}
-              class="text-xs text-terminal-green/60 hover:text-terminal-green"
+              class="font-mono text-xs text-terminal-muted hover:text-terminal-green"
             >
               {copy.viewAll}
             </a>
@@ -210,7 +213,7 @@ const copy = {
                 tags={entry.data.tags}
                 image={entry.data.image}
                 variant="project"
-                meta={entry.data.status ?? (isEs ? "activo" : "active")}
+                meta={entry.data.statusLabel ?? (entry.data.status === "active" ? (isEs ? "activo" : "active") : entry.data.status)}
                 compact
                 tone="red"
                 locale={locale}
@@ -218,6 +221,7 @@ const copy = {
             ))}
           </div>
         </div>
+        )}
       </div>
     </div>
   </section>

@@ -1,5 +1,5 @@
 ---
-title: "Architecture"
+title: "Arquitectura"
 description: "Diseño interno y flujo Leymano ↔ Anchor."
 tags: ["architecture"]
 order: 5

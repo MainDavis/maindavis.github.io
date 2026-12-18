@@ -7,10 +7,17 @@ const isEs = locale === "es";
 ---
 
 <footer class="border-t border-terminal-border bg-terminal-black/90">
-  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-terminal-green/90 md:flex-row md:items-center md:justify-between md:px-8">
-    <span>{isEs ? "Operador: MainDavis" : "Operator: MainDavis"}</span>
+  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-terminal-muted md:flex-row md:items-center md:justify-between md:px-8">
     <span>
-      {isEs ? "Estado: vigilancia activa" : "Status: active surveillance"}
+      <span class="text-terminal-green">&gt;_</span>
+      {isEs ? "Operador: MainDavis" : "Operator: MainDavis"} · © {new Date().getFullYear()} David Villaverde
     </span>
+    <nav class="flex flex-wrap gap-4">
+      <a class="hover:text-terminal-green" href={`/${locale}/blog`}>~/blog</a>
+      <a class="hover:text-terminal-green" href={`/${locale}/arsenal`}>~/arsenal</a>
+      <a class="hover:text-terminal-green" href={`/${locale}/about`}>{isEs ? "~/perfil" : "~/about"}</a>
+      <a class="hover:text-terminal-green" href="mailto:maindavis.sec@gmail.com">maindavis.sec@gmail.com</a>
+    </nav>
+    <span>{isEs ? "Estado: vigilancia activa" : "Status: active surveillance"}</span>
   </div>
 </footer>

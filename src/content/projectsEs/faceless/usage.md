@@ -1,5 +1,5 @@
 ---
-title: "Usage"
+title: "Uso"
 description: "Referencia rapida de comandos y flujo general."
 tags: ["usage", "cli"]
 order: 6

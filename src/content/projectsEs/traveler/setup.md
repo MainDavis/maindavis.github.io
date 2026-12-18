@@ -1,5 +1,5 @@
 ---
-title: "Setup"
+title: "Instalación"
 description: "Requisitos y compilación en Linux y Windows."
 tags: ["setup", "installation"]
 order: 6

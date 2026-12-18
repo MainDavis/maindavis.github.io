@@ -12,7 +12,7 @@ order: 1
 featured: true
 ---
 
-## Overview
+## Resumen
 
 Faceless es un toolkit ligero para Windows basado en **token impersonation** y pensado para operaciones controladas con enfoque OPSEC. Su objetivo es reducir huella y ruido operativo al ejecutar acciones en el contexto de procesos privilegiados, evitando patrones triviales de deteccion.
 

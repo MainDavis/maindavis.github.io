@@ -5,24 +5,26 @@ export default {
     extend: {
       colors: {
         terminal: {
-          black: "#000000",
-          green: "#ff3131",
-          cyan: "#a6abb3",
+          black: "#0a0a0a",
+          accent: "#ff4d4d",
+          // Alias histórico: «green» es el acento rojo terminal
+          green: "#ff4d4d",
+          cyan: "#9aa3ad",
           orange: "#f97316",
           yellow: "#eab308",
-          gray: "#111111",
-          border: "#2f2f2f",
-          light: "#f2f2f2",
-          muted: "#c7c7c7",
+          gray: "#141414",
+          border: "#262626",
+          light: "#e6e6e6",
+          muted: "#a3a3a3",
         },
       },
       fontFamily: {
+        sans: ["Inter", "ui-sans-system", "system-ui", "-apple-system", "'Segoe UI'", "Roboto", "sans-serif"],
         mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 10px rgba(255, 49, 49, 0.3), 0 0 20px rgba(255, 49, 49, 0.12)",
-        "glow-strong":
-          "0 0 12px rgba(255, 49, 49, 0.55), 0 0 28px rgba(255, 49, 49, 0.25)",
+        glow: "0 0 0 1px rgba(255, 77, 77, 0.25)",
+        "glow-strong": "0 0 0 1px rgba(255, 77, 77, 0.45), 0 0 18px rgba(255, 77, 77, 0.12)",
       },
     },
   },

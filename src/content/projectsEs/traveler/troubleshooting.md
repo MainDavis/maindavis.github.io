@@ -1,5 +1,5 @@
 ---
-title: "Troubleshooting"
+title: "Solución de problemas"
 description: "Errores comunes y cómo depurarlos."
 tags: ["troubleshooting"]
 order: 10

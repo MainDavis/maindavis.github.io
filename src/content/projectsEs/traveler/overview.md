@@ -1,5 +1,5 @@
 ---
-title: "Overview"
+title: "Resumen"
 description: "Contexto, objetivos y piezas principales."
 tags: ["overview"]
 order: 3

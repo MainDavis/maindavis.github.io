@@ -1,9 +1,9 @@
 ---
-title: "Inyeccion reflectiva de DLL en Nim: bypass del loader"
+title: "Inyección reflectiva de DLL en Nim: bypass del loader"
 date: 2026-02-04
-description: "Analisis profundo del mapeo manual de PE en Nim para inyectar librerias sin tocar disco ni usar APIs estandar de Windows."
+description: "Análisis profundo del mapeo manual de PE en Nim para inyectar librerías sin tocar disco ni usar APIs estándar de Windows."
 image: /images/blog/dll_injection.png
-tags: ["red-team", "malware-dev", "nim", "evasion"]
+tags: ["red-team", "malware-dev", "nim", "evasión"]
 featured: false
 ---
 

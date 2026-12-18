@@ -12,9 +12,9 @@ const count = (group.items?.length ?? 0) + (group.href ? 1 : 0);
   {isStandalone ? (
     <a
       href={group.href}
-      class={`block border px-3 py-2 text-sm uppercase tracking-[0.25em] transition ${
+      class={`block border px-3 py-2 text-sm font-mono uppercase tracking-[0.18em] transition ${
         group.href === currentPath
-          ? "border-terminal-green text-terminal-green text-glow"
+          ? "border-terminal-green text-terminal-green"
           : "border-terminal-border text-terminal-light/80 hover:border-terminal-green hover:text-terminal-green"
       }`}
     >
@@ -22,7 +22,7 @@ const count = (group.items?.length ?? 0) + (group.href ? 1 : 0);
     </a>
   ) : (
     <>
-      <div class="flex items-center justify-between gap-2 border-b border-terminal-border/40 pb-1 text-xs uppercase tracking-[0.25em]">
+      <div class="flex items-center justify-between gap-2 border-b border-terminal-border/40 pb-1 text-xs font-mono uppercase tracking-[0.18em]">
         <span class="text-terminal-muted/80">{group.label}</span>
         <span
           class={`rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-[0.2em] ${
@@ -40,7 +40,7 @@ const count = (group.items?.length ?? 0) + (group.href ? 1 : 0);
               href={item.href}
               class={`block border-l-2 px-3 py-2 transition ${
                 isActive
-                  ? "border-terminal-green text-terminal-green text-glow"
+                  ? "border-terminal-green text-terminal-green"
                   : "border-terminal-border text-terminal-light/80 hover:border-terminal-green hover:text-terminal-green"
               }`}
             >

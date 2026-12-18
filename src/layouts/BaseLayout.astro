@@ -40,7 +40,7 @@ if (article) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     />
     <link rel="icon" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
@@ -78,5 +78,23 @@ if (article) {
       </main>
       <Footer />
     </div>
+      <script is:inline>
+      // Botón «copiar» en bloques de código
+      document.querySelectorAll("article pre").forEach((pre) => {
+        const btn = document.createElement("button");
+        btn.className = "code-copy-btn";
+        btn.type = "button";
+        btn.textContent = document.documentElement.lang === "es" ? "copiar" : "copy";
+        btn.addEventListener("click", async () => {
+          const code = pre.querySelector("code")?.innerText ?? pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = document.documentElement.lang === "es" ? "copiado" : "copied";
+            setTimeout(() => (btn.textContent = document.documentElement.lang === "es" ? "copiar" : "copy"), 1600);
+          } catch {}
+        });
+        pre.appendChild(btn);
+      });
+    </script>
   </body>
 </html>

@@ -21,13 +21,13 @@ const tabs = [
 ---
 
 <header class="border-b border-terminal-border bg-terminal-black/90">
-  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-8">
-    <div class="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-terminal-muted/80">
+  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between md:px-8">
+    <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] whitespace-nowrap text-terminal-muted/80">
       <span class="h-2 w-2 rounded-full bg-terminal-green shadow-glow"></span>
-      {isEs ? "SESION_ACTIVA :: OPERACION_RED_TEAM" : "SESSION_ACTIVE :: RED_TEAM_ENGAGEMENT"}
+      {isEs ? "SESIÓN_ACTIVA" : "SESSION_ACTIVE"}<span class="hidden sm:inline"> :: {isEs ? "OPERACIÓN_RED_TEAM" : "RED_TEAM_ENGAGEMENT"}</span>
     </div>
-    <div class="flex flex-wrap items-center gap-3">
-      <nav class="flex gap-2 text-sm">
+    <div class="flex flex-nowrap items-center gap-2">
+      <nav class="flex flex-nowrap gap-1.5 text-[13px] sm:gap-2 sm:text-sm">
         {tabs.map((tab) => {
           const isHome = tab.href === basePath;
           const isActive = isHome
@@ -36,10 +36,10 @@ const tabs = [
           return (
             <a
               href={tab.href}
-              class={`rounded-sm border px-3 py-1 transition ${
+              class={`whitespace-nowrap rounded-sm border px-2 py-1 transition sm:px-3 ${
                 isActive
-                  ? "border-terminal-green text-terminal-green text-glow"
-                  : "border-terminal-border text-terminal-muted hover:border-terminal-green hover:shadow-glow-strong"
+                  ? "border-terminal-green/70 bg-terminal-green/10 text-terminal-green"
+                  : "border-terminal-border text-terminal-muted hover:border-terminal-green/60 hover:text-terminal-light"
               }`}
             >
               {tab.label}
@@ -49,7 +49,7 @@ const tabs = [
       </nav>
       <a
         href={switchHref}
-        class="rounded-sm border border-terminal-border px-3 py-1 text-xs uppercase tracking-[0.25em] text-terminal-muted transition hover:border-terminal-green hover:text-terminal-green"
+        class="whitespace-nowrap rounded-sm border border-terminal-border px-2 py-1 text-xs uppercase tracking-[0.2em] text-terminal-muted transition hover:border-terminal-green/60 hover:text-terminal-green sm:px-3"
       >
         {isEs ? "EN" : "ES"}
       </a>

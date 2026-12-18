@@ -1,5 +1,5 @@
 ---
-title: "Features"
+title: "Características"
 description: "Capacidades principales del loader."
 tags: ["opsec", "features"]
 order: 4

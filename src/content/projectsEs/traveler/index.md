@@ -12,7 +12,7 @@ order: 2
 featured: true
 ---
 
-## Overview
+## Resumen
 
 Traveler es un **loader fileless cross-OS** pensado para laboratorios y operaciones de Red Team **autorizadas**. Utiliza canales internos de virtualizacion (AF_VSOCK / Hyper-V) para mover shellcode cifrado desde un entorno Linux/WSL2 directamente a la memoria del host Windows, evitando artefactos en disco y reduciendo la huella en la red tradicional.
 
