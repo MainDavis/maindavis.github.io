@@ -39,121 +39,96 @@ const featuredItems = [
 ].slice(0, 3);
 
 const copy = {
-  title: isEs ? "~/inicio | Operaciones Red Team" : "~/home | Red Team Operations",
-  dossierLabel: isEs
-    ? "DOSSIER_ACTOR_AMENAZA :: [MAINDAVIS]"
-    : "THREAT_ACTOR_DOSSIER :: [MAINDAVIS]",
-  targetName: isEs ? "Nombre objetivo: David Villaverde Ávila" : "Target Name: David Villaverde Ávila",
-  intro: isEs
-    ? "Consultor Red Team enfocado en simulaciones de adversario y desarrollo de tooling ofensivo para validación de controles y operaciones encubiertas."
-    : "Red Team consultant focused on adversary simulations and offensive tooling development for control validation and covert operations.",
+  title: isEs ? "~/inicio | maindavis@workstation" : "~/home | maindavis@workstation",
+  description: isEs
+    ? "Terminal de trabajo de David Villaverde (MainDavis), consultor red team: blog técnico, herramientas y perfil."
+    : "Work terminal of David Villaverde (MainDavis), red team consultant: technical blog, tools and profile.",
+  boot: isEs
+    ? ["iniciando sesión…", "cargando módulos: blog, arsenal, perfil", "listo."]
+    : ["starting session…", "loading modules: blog, arsenal, profile", "ready."],
+  whoami: isEs
+    ? "David Villaverde Ávila — consultor red team. Escribo sobre técnicas ofensivas, construyo mis propias herramientas y documento lo que aprendo en el camino."
+    : "David Villaverde Ávila — red team consultant. I write about offensive techniques, build my own tools and document what I learn along the way.",
   focus: isEs
-    ? "Foco: operaciones red team, simulación de adversarios, tooling"
-    : "Focus: red team operations, adversary simulation, tooling",
-  comms: "Comms: maindavis.sec@gmail.com",
-  attributesLabel: isEs ? "Atributos de amenaza" : "Threat Attributes",
-  attributes: [
-    isEs ? "Afiliación: Red Team / Offensive Security" : "Affiliation: Red Team / Offensive Security",
-    isEs ? "Estado: Activo" : "Status: Active",
-    isEs ? "Nivel_riesgo: Crítico" : "Risk_Level: Critical",
+    ? "red team · tooling ofensivo · validación de controles"
+    : "red team · offensive tooling · control validation",
+  lsTitle: isEs ? "directorio home" : "home directory",
+  dirs: [
+    { name: "blog/", href: `/${locale}/blog`, desc: isEs ? "artículos e investigaciones" : "articles and research", meta: `${allPosts.length} ${isEs ? "archivos" : "files"}` },
+    { name: "arsenal/", href: `/${locale}/arsenal`, desc: isEs ? "herramientas que he construido" : "tools I have built", meta: `${rootProjects.length} ${isEs ? "herramientas" : "tools"}` },
+    { name: isEs ? "perfil.txt" : "profile.txt", href: `/${locale}/about`, desc: isEs ? "quién soy, trayectoria y certificaciones" : "who I am, background and certifications", meta: "4.2K" },
   ],
-  terminal: isEs
-    ? "Sesión autorizada. Contexto limitado al perímetro público. Intel operativa disponible bajo demanda."
-    : "Authorized session. Context limited to the public perimeter. Operational intel available on demand.",
-  topOps: isEs ? "Operaciones clave" : "Top Operations",
-  noHighlights: isEs
-    ? "Sin destacados todavía."
-    : "No highlights. Mark items with featured: true.",
+  featured: isEs ? "Destacados" : "Featured",
+  noHighlights: isEs ? "Sin destacados todavía." : "No highlights yet.",
   blogFeed: "Blog",
   arsenal: "Arsenal",
-  viewAll: isEs ? "Ver todo" : "View all",
+  viewAll: isEs ? "ls →" : "ls →",
 };
 ---
 
-<BaseLayout title={copy.title}>
+<BaseLayout title={copy.title} description={copy.description}>
   <section class="mx-auto w-full max-w-6xl space-y-6">
-    <div class="panel rounded-md px-5 py-5 md:px-6">
-      <div class="font-mono text-xs uppercase tracking-[0.25em] text-terminal-green">
-        {copy.dossierLabel}
+    <div class="panel overflow-hidden rounded-md">
+      <div class="term-bar" aria-hidden="true">
+        <span class="term-dot bg-terminal-green/80"></span>
+        <span class="term-dot bg-terminal-yellow/70"></span>
+        <span class="term-dot bg-terminal-cyan/70"></span>
+        <span class="ml-2 truncate">maindavis@workstation: ~ — zsh</span>
       </div>
-      <div class="mt-3 grid gap-5 md:grid-cols-[1.6fr,1fr]">
-        <div>
-          <h1
-            class="font-mono text-3xl font-bold uppercase tracking-[0.14em] text-terminal-light md:text-5xl glitch"
-            data-text="MAINDAVIS"
-          >
-            MAINDAVIS
-          </h1>
-          <p class="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-terminal-muted">
-            {copy.targetName}
-          </p>
-          <p class="mt-3 max-w-prose text-base leading-relaxed text-terminal-light/90 md:text-lg">
-            {copy.intro}
-          </p>
-          <div class="mt-3 grid gap-1.5 font-mono text-[13px] text-terminal-muted">
-            <span>{copy.focus}</span>
-            <span class="flex items-center gap-2">
-              <span class="text-terminal-green">&gt;_</span>
-              {copy.comms}
-            </span>
-          </div>
+      <div class="px-5 py-5 md:px-7 md:py-6">
+        <div class="prompt space-y-1 text-[12px] text-terminal-muted/85" aria-hidden="true">
+          {copy.boot.map((line, i) => (
+            <p class="boot-line" style={`animation-delay:${i * 0.22}s`}>
+              <span class="text-terminal-cyan">[ ok ]</span> {line}
+            </p>
+          ))}
         </div>
-        <div class="border border-terminal-border/70 px-4 py-3">
-          <div class="font-mono text-xs uppercase tracking-[0.25em] text-terminal-green">
-            {copy.attributesLabel}
-          </div>
-          <div class="mt-3 grid gap-2 font-mono text-[13px] text-terminal-light/85">
-            {copy.attributes.map((item) => (
-              <span>{item}</span>
+        <p class="prompt boot-line mt-5 text-sm" style="animation-delay:0.7s">
+          <span class="user">maindavis@workstation</span><span class="text-terminal-muted">:</span><span class="path">~</span><span class="text-terminal-muted">$</span>
+          <span class="ml-2 text-terminal-light">whoami</span>
+        </p>
+        <h1 class="glitch mt-2 font-mono text-3xl font-bold uppercase tracking-[0.14em] text-terminal-light md:text-5xl" data-text="MAINDAVIS">MAINDAVIS</h1>
+        <p class="mt-3 max-w-prose text-base leading-relaxed text-terminal-light/90 md:text-lg">{copy.whoami}</p>
+        <p class="prompt mt-3 text-[13px] text-terminal-muted">
+          <span class="text-terminal-green">&gt;_</span> {copy.focus}
+          <span class="mx-2 text-terminal-border">//</span>
+          <a class="text-terminal-cyan hover:underline" href="mailto:maindavis.sec@gmail.com">maindavis.sec@gmail.com</a>
+        </p>
+        <div class="mt-6 border-t border-terminal-border/70 pt-4">
+          <p class="prompt text-sm">
+            <span class="user">maindavis@workstation</span><span class="text-terminal-muted">:</span><span class="path">~</span><span class="text-terminal-muted">$</span>
+            <span class="ml-2 text-terminal-light">ls -la</span>
+            <span class="ml-3 hidden text-xs text-terminal-muted/70 sm:inline"># {copy.lsTitle}</span>
+          </p>
+          <nav class="prompt mt-2 text-sm" aria-label={copy.lsTitle}>
+            {copy.dirs.map((d) => (
+              <a href={d.href} class="ls-row rounded-sm">
+                <span class="hidden text-terminal-muted/70 sm:inline">{d.name.endsWith("/") ? "drwxr-xr-x" : "-rw-r--r--"}</span>
+                <span class="min-w-0">
+                  <span class={d.name.endsWith("/") ? "font-semibold text-terminal-cyan" : "text-terminal-light"}>{d.name}</span>
+                  <span class="ml-3 hidden text-terminal-muted md:inline">{d.desc}</span>
+                </span>
+                <span class="text-xs text-terminal-muted/80">{d.meta}</span>
+              </a>
             ))}
-          </div>
+          </nav>
         </div>
       </div>
-      <p class="mt-4 border-t border-terminal-border/70 pt-3 font-mono text-xs text-terminal-muted">
-        <span class="text-terminal-green">[MainDavis@system] ~$</span> ./access_workspace --user MainDavis
-        <span class="mt-1 block font-sans text-sm text-terminal-light/75">{copy.terminal}</span>
-      </p>
     </div>
 
     <div class="space-y-6">
       <div class="panel flex h-full flex-col rounded-md px-6 py-5">
-        <h2 class="font-mono text-sm uppercase tracking-[0.25em] text-terminal-green">
-          {copy.topOps}
-        </h2>
+        <h2 class="section-head"><span class="num">01</span> <span class="slashes">//</span> <span class="text-terminal-green">{copy.featured}</span></h2>
         <div class="mt-5 grid flex-1 gap-4 md:grid-cols-3">
           {featuredItems.map((item) =>
             item.type === "blog" ? (
-              <ContentCard
-                href={`/${locale}/blog/${item.post.slug}`}
-                title={item.post.data.title}
-                description={item.post.data.description}
-                tags={item.post.data.tags}
-                image={item.post.data.image}
-                variant="blog"
-                meta={formatDate(item.post.data.date, locale)}
-                compact
-                tone="red"
-                locale={locale}
-              />
+              <ContentCard href={`/${locale}/blog/${item.post.slug}`} title={item.post.data.title} description={item.post.data.description} tags={item.post.data.tags} image={item.post.data.image} variant="blog" meta={formatDate(item.post.data.date, locale)} compact tone="red" locale={locale} />
             ) : (
-              <ContentCard
-                href={`/${locale}/arsenal/${item.slug}`}
-                title={item.entry.data.title}
-                description={item.entry.data.description}
-                tags={item.entry.data.tags}
-                image={item.entry.data.image}
-                variant="project"
-                meta={item.entry.data.statusLabel ?? (item.entry.data.status === "active" ? (isEs ? "activo" : "active") : item.entry.data.status)}
-                compact
-                tone="red"
-                locale={locale}
-              />
+              <ContentCard href={`/${locale}/arsenal/${item.slug}`} title={item.entry.data.title} description={item.entry.data.description} tags={item.entry.data.tags} image={item.entry.data.image} variant="project" meta={item.entry.data.statusLabel ?? (item.entry.data.status === "active" ? (isEs ? "activo" : "active") : item.entry.data.status)} compact tone="red" locale={locale} />
             )
           )}
           {!featuredItems.length && (
-            <div class="border border-terminal-border px-4 py-2 text-terminal-muted/70">
-              {copy.noHighlights}
-            </div>
+            <div class="border border-terminal-border px-4 py-2 text-terminal-muted/70">{copy.noHighlights}</div>
           )}
         </div>
       </div>
@@ -162,62 +137,25 @@ const copy = {
         {posts.length > 0 && (
         <div class="panel flex h-full flex-col rounded-md px-6 py-5">
           <div class="flex items-center justify-between">
-            <h2 class="font-mono text-sm uppercase tracking-[0.25em] text-terminal-green">
-              {copy.blogFeed}
-            </h2>
-            <a
-              href={`/${locale}/blog`}
-              class="font-mono text-xs text-terminal-muted hover:text-terminal-green"
-            >
-              {copy.viewAll}
-            </a>
+            <h2 class="section-head"><span class="num">02</span> <span class="slashes">//</span> <span class="text-terminal-green">{copy.blogFeed}</span></h2>
+            <a href={`/${locale}/blog`} class="prompt text-xs text-terminal-muted hover:text-terminal-cyan">{copy.viewAll}</a>
           </div>
           <div class="mt-5 grid flex-1 gap-4">
             {posts.map((post) => (
-              <ContentCard
-                href={`/${locale}/blog/${post.slug}`}
-                title={post.data.title}
-                description={post.data.description}
-                tags={post.data.tags}
-                image={post.data.image}
-                variant="blog"
-                meta={formatDate(post.data.date, locale)}
-                compact
-                tone="red"
-                locale={locale}
-              />
+              <ContentCard href={`/${locale}/blog/${post.slug}`} title={post.data.title} description={post.data.description} tags={post.data.tags} image={post.data.image} variant="blog" meta={formatDate(post.data.date, locale)} compact tone="red" locale={locale} />
             ))}
           </div>
         </div>
         )}
-
         {projects.length > 0 && (
         <div class="panel flex h-full flex-col rounded-md px-6 py-5">
           <div class="flex items-center justify-between">
-            <h2 class="font-mono text-sm uppercase tracking-[0.25em] text-terminal-green">
-              {copy.arsenal}
-            </h2>
-            <a
-              href={`/${locale}/arsenal`}
-              class="font-mono text-xs text-terminal-muted hover:text-terminal-green"
-            >
-              {copy.viewAll}
-            </a>
+            <h2 class="section-head"><span class="num">03</span> <span class="slashes">//</span> <span class="text-terminal-green">{copy.arsenal}</span></h2>
+            <a href={`/${locale}/arsenal`} class="prompt text-xs text-terminal-muted hover:text-terminal-cyan">{copy.viewAll}</a>
           </div>
           <div class="mt-5 grid flex-1 gap-4">
             {projects.map(({ entry, slug }) => (
-              <ContentCard
-                href={`/${locale}/arsenal/${slug}`}
-                title={entry.data.title}
-                description={entry.data.description}
-                tags={entry.data.tags}
-                image={entry.data.image}
-                variant="project"
-                meta={entry.data.statusLabel ?? (entry.data.status === "active" ? (isEs ? "activo" : "active") : entry.data.status)}
-                compact
-                tone="red"
-                locale={locale}
-              />
+              <ContentCard href={`/${locale}/arsenal/${slug}`} title={entry.data.title} description={entry.data.description} tags={entry.data.tags} image={entry.data.image} variant="project" meta={entry.data.statusLabel ?? (entry.data.status === "active" ? (isEs ? "activo" : "active") : entry.data.status)} compact tone="red" locale={locale} />
             ))}
           </div>
         </div>

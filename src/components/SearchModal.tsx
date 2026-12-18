@@ -6,12 +6,12 @@ type Locale = "es" | "en";
 const buildItems = (locale: Locale) => {
   const basePath = locale === "en" ? "/en" : "/es";
   return [
-    { label: locale === "es" ? "Inicio" : "Home", href: basePath },
-    { label: "Blog", href: `${basePath}/blog` },
-    { label: "Arsenal", href: `${basePath}/arsenal` },
-    { label: locale === "es" ? "Sobre" : "About", href: `${basePath}/about` },
+    { label: locale === "es" ? "~/inicio" : "~/home", href: basePath },
+    { label: "~/blog", href: `${basePath}/blog` },
+    { label: "~/arsenal", href: `${basePath}/arsenal` },
+    { label: locale === "es" ? "~/perfil.txt" : "~/profile.txt", href: `${basePath}/about` },
     {
-      label: locale === "es" ? "Faceless / Setup" : "Faceless / Setup",
+      label: "~/arsenal/faceless/setup",
       href: `${basePath}/arsenal/faceless/setup`,
     },
   ];
@@ -19,15 +19,15 @@ const buildItems = (locale: Locale) => {
 
 const copy = {
   es: {
-    quickSearch: "BUSQUEDA RAPIDA",
-    placeholder: "Buscar comando o destino...",
-    noMatches: "Sin resultados",
+    quickSearch: "find ~/ -name",
+    placeholder: "buscar en la terminal…",
+    noMatches: "find: sin resultados",
     hint: "Ctrl+K para abrir, Esc para cerrar",
   },
   en: {
-    quickSearch: "QUICK SEARCH",
-    placeholder: "Search command or destination...",
-    noMatches: "No matches",
+    quickSearch: "find ~/ -name",
+    placeholder: "search the terminal…",
+    noMatches: "find: no matches",
     hint: "Ctrl+K to open, Esc to close",
   },
 } satisfies Record<Locale, Record<string, string>>;
@@ -92,7 +92,7 @@ export default function SearchModal({ locale = "es" }: { locale?: Locale }) {
             exit={{ opacity: 0, y: 12 }}
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center gap-2 text-xs text-terminal-cyan/70">
+            <div className="prompt flex items-center gap-2 text-xs text-terminal-cyan">
               <span className="h-2 w-2 rounded-full bg-terminal-green shadow-glow"></span>
               {copy[safeLocale].quickSearch}
             </div>

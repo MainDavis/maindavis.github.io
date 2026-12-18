@@ -28,7 +28,7 @@ const words = (post.body ?? "").split(/\s+/).filter(Boolean).length;
 const readingTime = Math.max(1, Math.round(words / 200));
 ---
 
-<BlogLayout title={post.data.title} description={post.data.description} image={heroImage} date={post.data.date} tags={post.data.tags} readingTime={readingTime} locale={locale}>
+<BlogLayout title={post.data.title} description={post.data.description} image={heroImage} date={post.data.date} tags={post.data.tags} readingTime={readingTime} locale={locale} slug={post.slug}>
   <div class="post-hero border border-terminal-border/70 rounded-md">
     <img
       src={heroImage}

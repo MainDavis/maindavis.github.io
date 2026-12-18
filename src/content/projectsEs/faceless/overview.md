@@ -1,6 +1,6 @@
 ---
 title: "Resumen"
-description: "Contexto, alcance y objetivos."
+description: "Contexto y alcance de la herramienta."
 tags: ["overview"]
 order: 2
 lastUpdated: 2026-02-06

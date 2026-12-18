@@ -5,7 +5,7 @@ import Footer from "../components/Footer.astro";
 import MatrixRain from "../components/MatrixRain.tsx";
 import SearchModal from "../components/SearchModal.tsx";
 
-const { title = "Secure Interface", description = "Cybersecurity & Red Teaming Blog", image = "/images/banner.jpeg", article = false } = Astro.props;
+const { title = "maindavis@workstation", description = "Terminal de trabajo de David Villaverde (MainDavis), consultor red team: blog técnico, herramientas y perfil.", image = "/images/banner.jpeg", article = false } = Astro.props;
 const supportedLocales = ["es", "en"];
 const pathname = Astro.url.pathname;
 const segments = pathname.split("/").filter(Boolean);
@@ -18,8 +18,7 @@ const blogIdx = segments.indexOf("blog");
 const arsenalIdx = segments.indexOf("arsenal");
 const isReadingBlog = blogIdx >= 0 && blogIdx < segments.length - 1;
 const isReadingArsenal = arsenalIdx >= 0 && arsenalIdx < segments.length - 1;
-const showMatrixBg =
-  !isReadingBlog && !isReadingArsenal && !pathname.includes("/projects");
+const showMatrixBg = segments.length <= 1;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 let socialImageURL = new URL(image, Astro.site);

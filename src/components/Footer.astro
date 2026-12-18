@@ -5,19 +5,18 @@ const segments = pathname.split("/").filter(Boolean);
 const locale = supportedLocales.includes(segments[0]) ? segments[0] : "es";
 const isEs = locale === "es";
 ---
-
 <footer class="border-t border-terminal-border bg-terminal-black/90">
   <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-terminal-muted md:flex-row md:items-center md:justify-between md:px-8">
-    <span>
-      <span class="text-terminal-green">&gt;_</span>
-      {isEs ? "Operador: MainDavis" : "Operator: MainDavis"} · © {new Date().getFullYear()} David Villaverde
+    <span class="prompt">
+      <span class="user">maindavis@workstation</span><span>:</span><span class="path">~</span><span>$</span><span class="cursor" aria-hidden="true"></span>
+      <span class="ml-3">© {new Date().getFullYear()} David Villaverde</span>
     </span>
-    <nav class="flex flex-wrap gap-4">
-      <a class="hover:text-terminal-green" href={`/${locale}/blog`}>~/blog</a>
-      <a class="hover:text-terminal-green" href={`/${locale}/arsenal`}>~/arsenal</a>
-      <a class="hover:text-terminal-green" href={`/${locale}/about`}>{isEs ? "~/perfil" : "~/about"}</a>
+    <nav class="flex flex-wrap gap-4" aria-label={isEs ? "Enlaces del pie" : "Footer links"}>
+      <a class="hover:text-terminal-cyan" href={`/${locale}/blog`}>~/blog</a>
+      <a class="hover:text-terminal-cyan" href={`/${locale}/arsenal`}>~/arsenal</a>
+      <a class="hover:text-terminal-cyan" href={`/${locale}/about`}>{isEs ? "~/perfil" : "~/about"}</a>
       <a class="hover:text-terminal-green" href="mailto:maindavis.sec@gmail.com">maindavis.sec@gmail.com</a>
     </nav>
-    <span>{isEs ? "Estado: vigilancia activa" : "Status: active surveillance"}</span>
+    <span class="prompt text-terminal-muted/80">{isEs ? "# hecho desde esta terminal" : "# built from this terminal"}</span>
   </div>
 </footer>

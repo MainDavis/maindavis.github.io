@@ -51,7 +51,7 @@ export async function GET({ props }) {
                                 flexDirection: "column",
                                 width: "100%",
                                 height: "100%",
-                                backgroundColor: "#0d1117",
+                                backgroundColor: "#0a0a0a",
                                 backgroundImage:
                                     "radial-gradient(circle at 25px 25px, #1c2128 2%, transparent 0%), radial-gradient(circle at 75px 75px, #1c2128 2%, transparent 0%)",
                                 backgroundSize: "100px 100px",
@@ -65,12 +65,12 @@ export async function GET({ props }) {
                                     props: {
                                         style: {
                                             fontSize: "24px",
-                                            color: "#58a6ff", // terminal blue/cyan
+                                            color: "#22d3ee",
                                             marginBottom: "20px",
                                             textTransform: "uppercase",
                                             letterSpacing: "2px",
                                         },
-                                        children: `${lang === "es" ? "Artículo" : "Article"} | MainDavis Red Team`,
+                                        children: `maindavis@workstation:~/blog$ cat ${lang === "es" ? "articulo" : "article"}.md`,
                                     },
                                 },
                                 {
@@ -118,10 +118,10 @@ export async function GET({ props }) {
                                                     style: {
                                                         display: "flex",
                                                         alignItems: "center",
-                                                        backgroundColor: "rgba(63, 185, 80, 0.1)",
+                                                        backgroundColor: "rgba(255, 77, 77, 0.08)",
                                                         padding: "10px 20px",
                                                         borderRadius: "4px",
-                                                        border: "1px solid rgba(63, 185, 80, 0.4)",
+                                                        border: "1px solid rgba(255, 77, 77, 0.4)",
                                                     },
                                                     children: [
                                                         {
@@ -129,11 +129,11 @@ export async function GET({ props }) {
                                                             props: {
                                                                 style: {
                                                                     fontSize: "28px",
-                                                                    color: "#3fb950", // Green success
+                                                                    color: "#ff4d4d",
                                                                     fontWeight: "bold",
                                                                     letterSpacing: "1px",
                                                                 },
-                                                                children: "[+] ACCESS_GRANTED :: READ_MORE",
+                                                                children: ">_ leer más / read more",
                                                             },
                                                         },
                                                     ],
@@ -148,7 +148,7 @@ export async function GET({ props }) {
                                                         fontWeight: "bold",
                                                         opacity: 0.8,
                                                     },
-                                                    children: "maindavis.github.io",
+                                                    children: "maindavis.com",
                                                 },
                                             },
                                         ],

@@ -21,7 +21,7 @@ La documentacion de este arsenal resume arquitectura, flujo operativo y consider
 ## Alcance
 
 - Entornos Windows 10/11 con WSL2 / Hyper-V habilitado.
-- Escenarios donde el operador controla tanto el guest Linux como el host Windows.
+- Escenarios donde controlas tanto el guest Linux como el host Windows.
 - Pruebas de cadenas fileless y canales de hipervisor.
 
 ## Resumen rapido

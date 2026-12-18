@@ -171,7 +171,15 @@ const fmtDate = (value) => (value ? formatDate(value, locale) : null);
 
 <BaseLayout title={title}>
   <section class="mx-auto w-full max-w-6xl">
-    <div class="panel rounded-md px-5 py-4">
+    <div class="panel overflow-hidden rounded-md">
+      <div class="term-bar" aria-hidden="true">
+        <span class="term-dot bg-terminal-green/80"></span>
+        <span class="term-dot bg-terminal-yellow/70"></span>
+        <span class="term-dot bg-terminal-cyan/70"></span>
+        <span class="ml-2 truncate">maindavis@workstation: ~/arsenal/{project} — man</span>
+      </div>
+      <div class="px-5 py-4">
+      <p class="prompt text-[13px]"><span class="user">maindavis@workstation</span><span class="text-terminal-muted">:</span><span class="path">~/arsenal</span><span class="text-terminal-muted">$</span><span class="ml-2 text-terminal-light">./{project} --help</span></p>
       <div class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-terminal-muted">
         {(breadcrumbs?.length ? breadcrumbs : []).map((crumb, index) => (
           <span class="flex items-center gap-2" key={`${crumb.href}-${crumb.label}`}>
@@ -212,12 +220,13 @@ const fmtDate = (value) => (value ? formatDate(value, locale) : null);
           )}
         </div>
       )}
+      </div>
     </div>
     <div class="mt-6 grid gap-6 md:grid-cols-[220px,minmax(0,1fr),220px]">
       <aside class="panel h-fit rounded-md px-4 py-3 text-xs text-terminal-muted md:sticky md:top-6 md:py-4">
         <details class="wiki-index">
           <summary class="flex items-center justify-between font-mono uppercase tracking-[0.25em] text-terminal-green">
-            <span>{isEs ? "Índice" : "Index"}</span>
+            <span>{isEs ? "Índice // man" : "Index // man"}</span>
             <span aria-hidden="true">▾</span>
           </summary>
           <nav class="wiki-index-body mt-3 space-y-4 text-sm text-terminal-light/90">
@@ -239,7 +248,7 @@ const fmtDate = (value) => (value ? formatDate(value, locale) : null);
                 href={prevNext.prev.href}
               >
                 <div class="font-mono text-xs uppercase tracking-[0.25em] text-terminal-muted">
-                  {isEs ? "Anterior" : "Previous"}
+                  {isEs ? "← Anterior" : "← Previous"}
                 </div>
                 <div class="mt-1">{prevNext.prev.label}</div>
               </a>
@@ -252,7 +261,7 @@ const fmtDate = (value) => (value ? formatDate(value, locale) : null);
                 href={prevNext.next.href}
               >
                 <div class="font-mono text-xs uppercase tracking-[0.25em] text-terminal-muted">
-                  {isEs ? "Siguiente" : "Next"}
+                  {isEs ? "Siguiente →" : "Next →"}
                 </div>
                 <div class="mt-1">{prevNext.next.label}</div>
               </a>
@@ -262,7 +271,7 @@ const fmtDate = (value) => (value ? formatDate(value, locale) : null);
       </div>
       <aside class="panel hidden h-fit rounded-md px-4 py-4 text-xs text-terminal-muted md:sticky md:top-6 md:block">
         <div class="mb-3 font-mono uppercase tracking-[0.25em]">
-          {isEs ? "Contenido" : "On this page"}
+          {isEs ? "Contenido //" : "On this page //"}
         </div>
         {tocItems?.length ? (
           <nav class="space-y-2 text-sm text-terminal-light/90">

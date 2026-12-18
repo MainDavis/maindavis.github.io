@@ -1,17 +1,18 @@
 ---
-const { command = "explore", prompt = "[MainDavis@system] ~$" } = Astro.props;
+const { command = "ls", title = "maindavis@workstation: ~" } = Astro.props;
 ---
-
-<div class="panel rounded-md px-5 py-4">
-  <div class="flex items-center gap-2 font-mono text-xs text-terminal-muted">
-    <span class="h-2 w-2 rounded-full bg-terminal-green shadow-glow"></span>
-    <span>SYS-SESSION</span>
+<div class="panel overflow-hidden rounded-md">
+  <div class="term-bar" aria-hidden="true">
+    <span class="term-dot bg-terminal-green/80"></span>
+    <span class="term-dot bg-terminal-yellow/70"></span>
+    <span class="term-dot bg-terminal-cyan/70"></span>
+    <span class="ml-2 truncate">{title}</span>
   </div>
-  <div class="mt-3 flex flex-wrap items-center gap-2 font-mono text-sm">
-    <span class="text-terminal-muted/80">{prompt}</span>
-    <span class="text-terminal-light">{command}</span>
-  </div>
-  <div class="mt-4 text-sm text-terminal-light/85">
-    <slot />
+  <div class="px-5 py-4">
+    <div class="prompt flex flex-wrap items-center gap-2 text-sm">
+      <span><span class="user">maindavis@workstation</span><span class="text-terminal-muted">:</span><span class="path">~</span><span class="text-terminal-muted">$</span></span>
+      <span class="text-terminal-light">{command}</span>
+    </div>
+    <div class="mt-4 text-sm text-terminal-light/85"><slot /></div>
   </div>
 </div>

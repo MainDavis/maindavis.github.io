@@ -9,7 +9,7 @@ export default {
           accent: "#ff4d4d",
           // Alias histórico: «green» es el acento rojo terminal
           green: "#ff4d4d",
-          cyan: "#9aa3ad",
+          cyan: "#22d3ee",
           orange: "#f97316",
           yellow: "#eab308",
           gray: "#141414",
@@ -25,6 +25,7 @@ export default {
       boxShadow: {
         glow: "0 0 0 1px rgba(255, 77, 77, 0.25)",
         "glow-strong": "0 0 0 1px rgba(255, 77, 77, 0.45), 0 0 18px rgba(255, 77, 77, 0.12)",
+        neon: "0 0 12px rgba(255, 77, 77, 0.35), 0 0 32px rgba(34, 211, 238, 0.12)",
       },
     },
   },

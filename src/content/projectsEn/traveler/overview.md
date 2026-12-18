@@ -20,7 +20,7 @@ The core idea is simple:
 - Demonstrate the use of **hypervisor channels** as a loader communication vector.
 - Reduce disk artifacts on the Windows host.
 - Keep an execution flow that is less trivial than the classic RWX + `CreateThread` pattern.
-- Serve as an **educational PoC** for operators and defenders, not as a generic abuse framework.
+- Serve as an **educational PoC** for practitioners and defenders, not as a generic abuse framework.
 
 ## Main components
 

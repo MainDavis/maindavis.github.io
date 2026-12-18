@@ -19,8 +19,9 @@ const posts = (await getCollection(blogCollection)).sort(
 <BlogLayout
   locale={locale}
   title="~/blog"
+  command="ls -la ~/blog"
   description={
-    isEs ? "Entradas recientes y reportes operativos." : "Recent blog entries and ops reports."
+    isEs ? "Artículos e investigaciones desde mi terminal." : "Articles and research from my terminal."
   }
 >
   <div class="grid gap-6 md:grid-cols-2">

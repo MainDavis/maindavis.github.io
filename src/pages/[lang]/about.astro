@@ -11,12 +11,12 @@ const isEs = locale === "es";
 const content = isEs
   ? {
       systemLines: [
-        "Operador Red Team enfocado en simulaciones APT.",
-        "Adversary emulation bajo MITRE ATT&CK.",
+        "Consultor red team: ejercicios ofensivos controlados.",
+        "Emulación de técnicas bajo MITRE ATT&CK.",
         "Tooling ofensivo en C#, Go, Python y C.",
       ],
       skills: [
-        "Adversary emulation y operaciones Red Team",
+        "Ejercicios red team y emulación de técnicas",
         "Active Directory: rutas de ataque y persistencia",
         "Evasión y validación de controles EDR",
         "Tooling y automatización ofensiva",
@@ -29,19 +29,19 @@ const content = isEs
       ],
       profileTitle: "Perfil",
       profileBody:
-        "Consultor de ciberseguridad ofensiva especializado en operaciones Red Team sobre infraestructuras críticas. Diseño tooling custom para automatizar post-exploitation, evaluar controles y simular TTPs reales con foco en impacto y stealth.",
+        "Consultor de ciberseguridad ofensiva especializado en ejercicios red team. Diseño herramientas a medida para automatizar tareas de post-explotación, evaluar controles y reproducir TTPs reales de forma controlada y medible.",
       headings: {
         system: "Información del sistema",
         achievements: "Logros",
-        liveOps: "Ops en vivo",
+        liveOps: "Ahora",
         skills: "Habilidades",
         certs: "Certificaciones",
         connect: "Contacto",
         badges: "Insignias",
       },
-      skillsNote: "Aprendiendo siempre, adaptándome siempre. OPSEC primero.",
-      liveOpsMain: "Esperando input del operador. Ventana de beacon estable.",
-      liveOpsSub: "Usa canal seguro para coordinación. Ops ruidosas aisladas.",
+      skillsNote: "Aprendiendo siempre, adaptándome siempre.",
+      liveOpsMain: "En el teclado: escribiendo, probando herramientas y documentando lo que funciona.",
+      liveOpsSub: "Si quieres hablar de un proyecto o una charla, escríbeme por correo.",
       connect: [
         {
           label: "Email",
@@ -64,17 +64,17 @@ const content = isEs
           href: "https://www.linkedin.com/in/maindavis",
         },
       ],
-      badges: ["Red Teamer", "Simulación APT", "Tooling Dev", "Ponente"],
+      badges: ["Red Teamer", "Tooling Dev", "Ponente", "Instructor"],
       verifyLabel: "Verificar credencial",
     }
   : {
       systemLines: [
-        "Red Team operator focused on APT simulations.",
-        "Adversary emulation under MITRE ATT&CK.",
+        "Red team consultant: controlled offensive exercises.",
+        "Technique emulation under MITRE ATT&CK.",
         "Offensive tooling in C#, Go, Python, and C.",
       ],
       skills: [
-        "Adversary emulation and Red Team operations",
+        "Red team exercises and technique emulation",
         "Active Directory: attack paths and persistence",
         "EDR evasion and control validation",
         "Offensive tooling and automation",
@@ -87,19 +87,19 @@ const content = isEs
       ],
       profileTitle: "Profile",
       profileBody:
-        "Offensive cybersecurity consultant specialized in Red Team operations over critical infrastructures. I design custom tooling to automate post-exploitation, validate controls, and emulate real TTPs with a focus on impact and stealth.",
+        "Offensive cybersecurity consultant specialized in red team exercises. I build custom tooling to automate post-exploitation tasks, validate controls and reproduce real TTPs in a controlled, measurable way.",
       headings: {
         system: "System Information",
         achievements: "Achievements",
-        liveOps: "Live Ops",
+        liveOps: "Now",
         skills: "Skills",
         certs: "Certifications",
         connect: "Connect",
         badges: "Badges",
       },
       skillsNote: "Always learning, always adapting. OPSEC first.",
-      liveOpsMain: "Listening for operator input. Beacon window stable.",
-      liveOpsSub: "Use secure channel for coordination. Noisy ops are sandboxed.",
+      liveOpsMain: "At the keyboard: writing, testing tools and documenting what works.",
+      liveOpsSub: "Want to talk about a project or a talk? Drop me an email.",
       connect: [
         {
           label: "Email",
@@ -122,7 +122,7 @@ const content = isEs
           href: "https://www.linkedin.com/in/maindavis",
         },
       ],
-      badges: ["Red Teamer", "APT Simulation", "Tooling Dev", "Speaker"],
+      badges: ["Red Teamer", "Tooling Dev", "Speaker", "Instructor"],
       verifyLabel: "Verify credential",
     };
 
@@ -149,13 +149,13 @@ const certifications = [
   <section class="mx-auto w-full max-w-5xl space-y-6">
     <div class="panel rounded-md px-5 py-5">
       <p class="font-mono text-xs uppercase tracking-[0.25em] text-terminal-green">
-        {isEs ? "~/perfil" : "~/about"} :: dossier
+        {isEs ? "~/perfil.txt" : "~/profile.txt"}
       </p>
       <h1 class="mt-2 text-3xl font-bold leading-tight text-terminal-light md:text-4xl">
         David Villaverde Ávila
       </h1>
       <p class="mt-1 text-lg text-terminal-muted">
-        {isEs ? "Consultor Red Team · Operaciones ofensivas y tooling" : "Red Team Consultant · Offensive operations & tooling"}
+        {isEs ? "Consultor red team · tooling ofensivo" : "Red team consultant · offensive tooling"}
       </p>
       <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px]">
         <a class="text-terminal-green hover:underline" href="mailto:maindavis.sec@gmail.com">maindavis.sec@gmail.com</a>
@@ -168,7 +168,7 @@ const certifications = [
         <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
             <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
-              /home/maindavis/system
+              ~/sistema
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
@@ -182,14 +182,14 @@ const certifications = [
             </div>
           </div>
           <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
-            [MainDavis@system] ~$ whoami
+            maindavis@workstation:~$ id
           </div>
         </div>
 
         <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
             <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
-              /home/maindavis/profile
+              ~/perfil.txt
             </span>
           </div>
           <div class="px-5 py-5 text-terminal-light/90">
@@ -212,14 +212,14 @@ const certifications = [
             </div>
           </div>
           <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
-            [MainDavis@system] ~$ cat dossier.md
+            maindavis@workstation:~$ cat perfil.txt
           </div>
         </div>
 
         <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
             <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
-              /home/maindavis/achievements
+              ~/trayectoria
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
@@ -236,14 +236,14 @@ const certifications = [
             </ul>
           </div>
           <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
-            [MainDavis@system] ~$ ls --opsec --sort=impact
+            maindavis@workstation:~$ history
           </div>
         </div>
 
         <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
             <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
-              /home/maindavis/terminal
+              ~/ahora
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
@@ -256,7 +256,7 @@ const certifications = [
             </p>
           </div>
           <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
-            [MainDavis@system] ~$ tail -f opsec.log
+            maindavis@workstation:~$ tail -f notas.log
           </div>
         </div>
       </div>
@@ -265,7 +265,7 @@ const certifications = [
         <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
             <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
-              /home/maindavis/skills
+              ~/habilidades
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
@@ -283,14 +283,14 @@ const certifications = [
             <p class="mt-3 text-xs text-terminal-muted">{content.skillsNote}</p>
           </div>
           <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
-            [MainDavis@system] ~$ cat skills.list
+            maindavis@workstation:~$ cat skills.list
           </div>
         </div>
 
         <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
             <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
-              /home/maindavis/certs
+              ~/certificaciones
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
@@ -315,14 +315,14 @@ const certifications = [
             </ul>
           </div>
           <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
-            [MainDavis@system] ~$ cat certs.index
+            maindavis@workstation:~$ ls ~/certs
           </div>
         </div>
 
         <div class="panel rounded-md overflow-hidden">
           <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
             <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
-              /home/maindavis/connect
+              ~/contacto
             </span>
           </div>
           <div class="px-5 py-4 text-terminal-light/90">
@@ -350,7 +350,7 @@ const certifications = [
             </ul>
           </div>
           <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
-            [MainDavis@system] ~$ netstat --quiet
+            maindavis@workstation:~$ cat contacto.txt
           </div>
         </div>
       </div>
@@ -359,7 +359,7 @@ const certifications = [
     <div class="panel rounded-md overflow-hidden">
       <div class="flex items-center justify-between border-b border-terminal-border/70 bg-black/60 px-4 py-2">
         <span class="font-mono text-xs uppercase tracking-[0.2em] text-terminal-green">
-          /home/maindavis/badges
+          ~/insignias
         </span>
       </div>
       <div class="px-5 py-4 text-terminal-light/90">
@@ -375,7 +375,7 @@ const certifications = [
         </div>
       </div>
       <div class="border-t border-terminal-border/70 bg-black/60 px-4 py-2 font-mono text-xs text-terminal-muted">
-        [MainDavis@system] ~$ echo $badges
+        maindavis@workstation:~$ echo $insignias
       </div>
     </div>
   </section>

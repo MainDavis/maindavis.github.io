@@ -1,6 +1,6 @@
 ---
 title: "Resumen"
-description: "Contexto, objetivos y piezas principales."
+description: "Contexto y piezas principales."
 tags: ["overview"]
 order: 3
 lastUpdated: 2026-02-10
@@ -20,7 +20,7 @@ La idea central es simple:
 - Demostrar el uso de **canales de hipervisor** como vector de comunicacion para loaders.
 - Reducir artefactos en disco en el host Windows.
 - Mantener un flujo de ejecucion menos trivial que el clasico RWX + `CreateThread`.
-- Servir como **PoC educativo** para operadores y defensores, no como herramienta genérica de abuso.
+- Servir como **PoC educativo** para profesionales y defensores, no como herramienta genérica de abuso.
 
 ## Piezas principales
 

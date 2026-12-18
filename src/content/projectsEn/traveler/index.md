@@ -21,7 +21,7 @@ This arsenal documentation summarizes architecture, operational flow, and OPSEC 
 ## Scope
 
 - Windows 10/11 environments with WSL2 / Hyper-V enabled.
-- Scenarios where the operator controls both the Linux guest and the Windows host.
+- Scenarios where you control both the Linux guest and the Windows host.
 - Experiments around fileless chains and hypervisor-backed channels.
 
 ## Quick summary

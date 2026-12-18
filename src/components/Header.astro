@@ -11,7 +11,7 @@ const pathWithoutLocale = supportedLocales.includes(segments[0])
 const normalizedPath = pathWithoutLocale === "/" ? "" : pathWithoutLocale;
 const switchLocale = isEs ? "en" : "es";
 const switchHref = `/${switchLocale}${normalizedPath}`;
-
+const cwd = normalizedPath === "" ? "~" : `~${normalizedPath}`;
 const tabs = [
   { href: basePath, label: isEs ? "~/inicio" : "~/home" },
   { href: `${basePath}/blog`, label: "~/blog" },
@@ -19,40 +19,28 @@ const tabs = [
   { href: `${basePath}/about`, label: isEs ? "~/perfil" : "~/about" },
 ];
 ---
-
 <header class="border-b border-terminal-border bg-terminal-black/90">
   <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between md:px-8">
-    <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] whitespace-nowrap text-terminal-muted/80">
-      <span class="h-2 w-2 rounded-full bg-terminal-green shadow-glow"></span>
-      {isEs ? "SESIÓN_ACTIVA" : "SESSION_ACTIVE"}<span class="hidden sm:inline"> :: {isEs ? "OPERACIÓN_RED_TEAM" : "RED_TEAM_ENGAGEMENT"}</span>
+    <div class="prompt truncate text-[12px] whitespace-nowrap text-terminal-muted">
+      <span class="user">maindavis@workstation</span><span>:</span><span class="path">{cwd}</span><span>$</span>
+      <span class="ml-2 hidden text-terminal-muted/70 lg:inline">{isEs ? "# sesión de trabajo" : "# work session"}</span>
     </div>
-    <div class="flex flex-nowrap items-center gap-2">
-      <nav class="flex flex-nowrap gap-1.5 text-[13px] sm:gap-2 sm:text-sm">
+    <div class="flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5">
+      <nav class="flex flex-nowrap gap-1.5 text-[13px] sm:gap-2 sm:text-sm" aria-label={isEs ? "Navegación principal" : "Main navigation"}>
         {tabs.map((tab) => {
           const isHome = tab.href === basePath;
           const isActive = isHome
             ? pathname === tab.href || pathname === `${tab.href}/`
             : pathname === tab.href || pathname.startsWith(`${tab.href}/`);
           return (
-            <a
-              href={tab.href}
-              class={`whitespace-nowrap rounded-sm border px-2 py-1 transition sm:px-3 ${
-                isActive
-                  ? "border-terminal-green/70 bg-terminal-green/10 text-terminal-green"
-                  : "border-terminal-border text-terminal-muted hover:border-terminal-green/60 hover:text-terminal-light"
-              }`}
-            >
-              {tab.label}
-            </a>
+            <a href={tab.href} class={`whitespace-nowrap rounded-sm border px-2 py-1 transition sm:px-3 ${isActive ? "border-terminal-green/70 bg-terminal-green/10 text-terminal-green" : "border-terminal-border text-terminal-muted hover:border-terminal-cyan/60 hover:text-terminal-light"}`}>{tab.label}</a>
           );
         })}
       </nav>
-      <a
-        href={switchHref}
-        class="whitespace-nowrap rounded-sm border border-terminal-border px-2 py-1 text-xs uppercase tracking-[0.2em] text-terminal-muted transition hover:border-terminal-green/60 hover:text-terminal-green sm:px-3"
-      >
-        {isEs ? "EN" : "ES"}
-      </a>
+      <button type="button" data-search-trigger class="whitespace-nowrap rounded-sm border border-terminal-border px-2 py-1 text-xs text-terminal-muted transition hover:border-terminal-cyan/60 hover:text-terminal-cyan sm:px-3" aria-label={isEs ? "Buscar (Ctrl+K)" : "Search (Ctrl+K)"}>
+        find <span class="kbd hidden sm:inline">Ctrl+K</span>
+      </button>
+      <a href={switchHref} class="whitespace-nowrap rounded-sm border border-terminal-border px-2 py-1 text-xs uppercase tracking-[0.2em] text-terminal-muted transition hover:border-terminal-green/60 hover:text-terminal-green sm:px-3">{isEs ? "EN" : "ES"}</a>
     </div>
   </div>
 </header>
