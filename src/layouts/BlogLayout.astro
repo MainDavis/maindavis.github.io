@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import Giscus from "../components/Giscus.astro";
 
 const { title, description, image } = Astro.props;
 ---
@@ -15,5 +16,6 @@ const { title, description, image } = Astro.props;
     <div class="mt-6">
       <slot />
     </div>
+    <Giscus />
   </section>
 </BaseLayout>

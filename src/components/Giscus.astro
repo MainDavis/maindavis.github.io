@@ -1,0 +1,40 @@
+---
+// Comentarios con Giscus (GitHub Discussions).
+// PENDIENTE de David: activar Discussions en el repo, instalar la app
+// https://github.com/apps/giscus y pegar aquí data-repo-id y
+// data-category-id que da https://giscus.app. Mientras sean placeholders,
+// no se carga ningún script.
+const REPO = "MainDavis/maindavis.github.io";
+const REPO_ID = "PENDIENTE_REPO_ID";
+const CATEGORY = "Announcements";
+const CATEGORY_ID = "PENDIENTE_CATEGORY_ID";
+const configured = !REPO_ID.startsWith("PENDIENTE");
+---
+
+<section class="panel border-glow mt-10 rounded-md px-5 py-4">
+  <h2 class="text-sm text-terminal-green text-glow">&gt;_ comments</h2>
+  {
+    configured ? (
+      <script
+        src="https://giscus.app/client.js"
+        data-repo={REPO}
+        data-repo-id={REPO_ID}
+        data-category={CATEGORY}
+        data-category-id={CATEGORY_ID}
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="dark_dimmed"
+        data-lang="es"
+        crossorigin="anonymous"
+        async
+      />
+    ) : (
+      <p class="mt-2 text-sm text-terminal-cyan/70">
+        Comentarios próximamente (Giscus pendiente de configurar).
+      </p>
+    )
+  }
+</section>

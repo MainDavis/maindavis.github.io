@@ -2,6 +2,9 @@ import { getCollection } from "astro:content";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 
+// Solo en build: usa módulos de Node, no puede ir en el bundle SSR de Cloudflare.
+export const prerender = true;
+
 export async function getStaticPaths() {
     const blogEs = await getCollection("blogEs");
     const blogEn = await getCollection("blogEn");
