@@ -11,7 +11,7 @@ featured: true
 
 ## Intro
 
-Uso WSL a diario. Para mí Windows es, básicamente, un lanzador caro de terminales Linux con un Office pegado. Y como ya conté en el [post de AF_VSOCK](https://maindavis.com/es/blog/WSL2_RedTeam_Evasion/), esa VM ligera sobre Hyper-V es un sitio muy cómodo para trabajar... y, mirado con gafas de seguridad, un sitio muy incómodo para defender.
+Uso WSL a diario. Para mí Windows es, básicamente, un lanzador caro de terminales Linux con un Office pegado. Y como ya conté en el [post de AF_VSOCK](https://maindavis.com/es/blog/wsl2_redteam_evasion/), esa VM ligera sobre Hyper-V es un sitio muy cómodo para trabajar... y, mirado con gafas de seguridad, un sitio muy incómodo para defender.
 
 La pregunta que me hago cada vez que caigo en una máquina de desarrollador no es si tiene WSL. Es si alguien en esa empresa ha pensado en WSL como lo que es: un segundo sistema operativo, con credenciales propias, red propia y puentes de ida y vuelta con el host. Normalmente la respuesta es no. El EDR vigila Windows. El SOC tiene reglas para Windows. Y dentro de la VM hay un Ubuntu entero haciendo su vida.
 
@@ -55,7 +55,7 @@ El primero te dice qué distros hay y si están corriendo. El segundo, qué vers
 
 ## 2. Dentro de la distro: el punto ciego de red
 
-Una vez dentro, la actividad Linux es, para el host, ruido de fondo de una VM. El caso que ya diseccioné en el [post de AF_VSOCK](https://maindavis.com/es/blog/WSL2_RedTeam_Evasion/) es el extremo: el tráfico vsock viaja memoria a memoria por VMBus, sin tocar NDIS ni WFP, así que no hay evento de red en Windows que lo describa.
+Una vez dentro, la actividad Linux es, para el host, ruido de fondo de una VM. El caso que ya diseccioné en el [post de AF_VSOCK](https://maindavis.com/es/blog/wsl2_redteam_evasion/) es el extremo: el tráfico vsock viaja memoria a memoria por VMBus, sin tocar NDIS ni WFP, así que no hay evento de red en Windows que lo describa.
 
 Pero no hace falta irse a vsock para estar ciego. La red normal de la distro ya es un problema de correlación:
 
@@ -164,4 +164,4 @@ Hasta entonces, mi resumen de operador es el de siempre: si caigo en una máquin
 - [DFIR vs WSL – Vladislav Azersky, Moscow Forensics Day 2026](https://2026.moscow-forensics-day.workers.dev/en/summary/09-azersky) — artefactos, casos Qilin y npm.
 - [Windows Subsystem for Linux Distribution Installed – Elastic](https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/defense_evasion_wsl_registry_modification) — regla sobre la clave Lxss.
 - [Configuración avanzada de WSL – Microsoft Learn](https://learn.microsoft.com/en-us/windows/wsl/wsl-config) — interop, automount y modos de red.
-- [Red Team con WSL2: punto ciego en la monitorización de red](https://maindavis.com/es/blog/WSL2_RedTeam_Evasion/) — mi post anterior sobre AF_VSOCK.
+- [Red Team con WSL2: punto ciego en la monitorización de red](https://maindavis.com/es/blog/wsl2_redteam_evasion/) — mi post anterior sobre AF_VSOCK.

@@ -11,7 +11,7 @@ featured: true
 
 ## Intro
 
-I use WSL every day. As far as I'm concerned, Windows is basically an expensive Linux terminal launcher with Office glued on. And like I wrote in my [AF_VSOCK post](https://maindavis.com/en/blog/WSL2_RedTeam_Evasion/), that lightweight Hyper-V VM is a very comfortable place to work from... and, through security glasses, a very uncomfortable place to defend.
+I use WSL every day. As far as I'm concerned, Windows is basically an expensive Linux terminal launcher with Office glued on. And like I wrote in my [AF_VSOCK post](https://maindavis.com/en/blog/wsl2_redteam_evasion/), that lightweight Hyper-V VM is a very comfortable place to work from... and, through security glasses, a very uncomfortable place to defend.
 
 The question I ask myself every time I land on a developer machine isn't whether it has WSL. It's whether anyone at that company has thought about WSL as what it is: a second operating system, with its own credentials, its own network, and bridges running both ways to the host. Usually the answer is no. The EDR watches Windows. The SOC has rules for Windows. And inside the VM there's a whole Ubuntu living its life.
 
@@ -55,7 +55,7 @@ The first tells you which distros exist and whether they're running. The second,
 
 ## 2. Inside the Distro: The Network Blind Spot
 
-Once inside, Linux activity is, to the host, background noise from a VM. The case I already dissected in the [AF_VSOCK post](https://maindavis.com/en/blog/WSL2_RedTeam_Evasion/) is the extreme: vsock traffic travels memory-to-memory over VMBus, never touching NDIS or WFP, so there's no Windows network event that describes it.
+Once inside, Linux activity is, to the host, background noise from a VM. The case I already dissected in the [AF_VSOCK post](https://maindavis.com/en/blog/wsl2_redteam_evasion/) is the extreme: vsock traffic travels memory-to-memory over VMBus, never touching NDIS or WFP, so there's no Windows network event that describes it.
 
 But you don't need vsock to be blind. The distro's regular networking is already a correlation problem:
 
@@ -164,4 +164,4 @@ Until then, my operator summary is the usual one: if I land on a developer machi
 - [DFIR vs WSL – Vladislav Azersky, Moscow Forensics Day 2026](https://2026.moscow-forensics-day.workers.dev/en/summary/09-azersky) — artifacts, Qilin and npm cases.
 - [Windows Subsystem for Linux Distribution Installed – Elastic](https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/defense_evasion_wsl_registry_modification) — rule over the Lxss key.
 - [Advanced WSL configuration – Microsoft Learn](https://learn.microsoft.com/en-us/windows/wsl/wsl-config) — interop, automount and network modes.
-- [Red Team with WSL2: Network Monitoring Blind Spot](https://maindavis.com/en/blog/WSL2_RedTeam_Evasion/) — my earlier AF_VSOCK post.
+- [Red Team with WSL2: Network Monitoring Blind Spot](https://maindavis.com/en/blog/wsl2_redteam_evasion/) — my earlier AF_VSOCK post.
